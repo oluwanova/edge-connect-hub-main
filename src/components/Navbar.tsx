@@ -39,7 +39,11 @@ export function Navbar() {
     <header className="brand-header fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3" aria-label="Showball's Edge home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-amber-400 text-sm font-bold text-slate-950">SE</span>
+          <img
+            src="/favicon.ico"
+            alt=""
+            className="h-10 w-10 rounded-xl bg-white object-contain p-0.5"
+          />
           <span className="text-base font-semibold tracking-tight text-white">
             Showball's Edge
           </span>

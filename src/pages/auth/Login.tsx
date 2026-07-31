@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { AlertCircle, Loader2, Mail, Lock, ArrowRight, Zap, Github, Chrome } from 'lucide-react';
+import { AlertCircle, Loader2, Mail, Lock, ArrowRight, Github, Chrome } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
@@ -86,9 +86,11 @@ export default function LoginPage() {
             <Card className="w-full max-w-md bg-slate-900/50 border-slate-800 backdrop-blur-xl relative z-10">
                 <CardHeader className="space-y-1 text-center">
                     <div className="flex justify-center mb-4">
-                        <div className="p-3 rounded-2xl bg-gradient-to-r from-gold-500/20 to-gold-600/20">
-                            <Zap className="h-8 w-8 text-gold-500" />
-                        </div>
+                        <img
+                            src="/favicon.ico"
+                            alt="Showball's Edge"
+                            className="h-16 w-16 rounded-2xl bg-white object-contain p-1"
+                        />
                     </div>
                     <CardTitle className="text-2xl font-bold text-white">Welcome Back</CardTitle>
                     <CardDescription className="text-gray-500">
