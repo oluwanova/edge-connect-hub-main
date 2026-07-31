@@ -98,7 +98,7 @@ interface UserData {
 
 const UnifiedDashboard = () => {
     const navigate = useNavigate();
-    const { currentUser, userData, loading, isAdmin, isInvestor } = useAuth();
+    const { currentUser, userData, loading, isAdmin, isInvestor, isPropertyOwner, primaryRole: appRole } = useAuth();
     const [dashboardData, setDashboardData] = useState<any>(null);
     const [dataLoading, setDataLoading] = useState(true);
 
@@ -201,7 +201,7 @@ const UnifiedDashboard = () => {
     }, [currentUser]);
 
     const firstName = userData?.full_name?.split(' ')[0] || 'User';
-    const primaryRole = userData?.primary_role || 'user';
+    const primaryRole = appRole;
 
     // Calculate derived data
     const dataUsage = dashboardData?.dataUsage || { total: 100, used: 0, remaining: 100, percentage: 0 };
@@ -250,6 +250,15 @@ const UnifiedDashboard = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
+                                {isAdmin && (
+                                    <Button
+                                        onClick={() => navigate('/dashboard/admin')}
+                                        className="bg-red-600 hover:bg-red-500 text-white font-bold text-sm"
+                                    >
+                                        <Shield className="h-4 w-4 mr-2" />
+                                        Admin
+                                    </Button>
+                                )}
                                 <Button
                                     onClick={() => navigate('/edgelinks/voucher')}
                                     className="bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-slate-950 font-bold text-sm"
@@ -320,11 +329,11 @@ const UnifiedDashboard = () => {
                                 </Card>
                                 <Card
                                     className="bg-slate-900/30 border-slate-800 hover:border-gold-500/30 transition cursor-pointer group"
-                                    onClick={() => navigate('/edgegigs/find')}
+                                    onClick={() => navigate(isPropertyOwner ? '/edgelinks/for-landlords' : '/edgegigs/find')}
                                 >
                                     <CardContent className="p-3 text-center">
-                                        <Briefcase className="h-6 w-6 text-orange-500 mx-auto mb-1" />
-                                        <p className="text-xs font-bold text-white">Find Gigs</p>
+                                        {isPropertyOwner ? <Building2 className="h-6 w-6 text-blue-500 mx-auto mb-1" /> : <Briefcase className="h-6 w-6 text-orange-500 mx-auto mb-1" />}
+                                        <p className="text-xs font-bold text-white">{isPropertyOwner ? 'My Property' : 'Find Gigs'}</p>
                                     </CardContent>
                                 </Card>
                                 <Card
@@ -428,7 +437,7 @@ const UnifiedDashboard = () => {
                                                 <span className="text-sm font-bold text-white">{investments.active} investments</span>
                                             </div>
                                             <Button
-                                                onClick={() => navigate('/dashboard/investor')}
+                                                onClick={() => navigate('/dashboard')}
                                                 className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 text-white text-xs h-8"
                                             >
                                                 Go to Investor Portal

@@ -112,10 +112,8 @@ export const UserManager = () => {
       filtered = filtered.filter(user => {
         switch (roleFilter) {
           case 'ADMIN': return user.roles.is_admin;
-          case 'TENANT': return user.roles.is_tenant;
-          case 'CHAMPION': return user.roles.is_champion;
-          case 'LANDLORD': return user.roles.is_landlord;
-          case 'CARETAKER': return user.roles.is_caretaker;
+          case 'RESIDENT': return user.roles.is_resident || user.roles.is_tenant;
+          case 'PROPERTY_OWNER': return user.roles.is_property_owner || user.roles.is_landlord || user.roles.is_champion || user.roles.is_caretaker;
           case 'INVESTOR': return user.roles.is_investor;
           case 'VERIFIED': return user.questionnaire_completed;
           case 'PENDING': return !user.questionnaire_completed;
@@ -172,9 +170,13 @@ export const UserManager = () => {
   const handleToggleRole = (role: string) => {
     setEditForm(prev => ({
       ...prev,
+      primary_role: role,
       roles: {
-        ...prev.roles,
-        [`is_${role}`]: !prev.roles?.[`is_${role as keyof typeof prev.roles}`]
+        is_user: true,
+        is_resident: role === 'resident',
+        is_property_owner: role === 'property_owner',
+        is_investor: role === 'investor',
+        is_admin: role === 'admin'
       }
     }));
   };
@@ -208,10 +210,8 @@ export const UserManager = () => {
   const renderRoleBadges = (user: User) => {
     const roles = [];
     if (user.roles.is_admin) roles.push({ name: 'Admin', color: 'red' });
-    if (user.roles.is_landlord) roles.push({ name: 'Landlord', color: 'blue' });
-    if (user.roles.is_champion) roles.push({ name: 'Champion', color: 'amber' });
-    if (user.roles.is_caretaker) roles.push({ name: 'Caretaker', color: 'purple' });
-    if (user.roles.is_tenant) roles.push({ name: 'Tenant', color: 'green' });
+    if (user.roles.is_property_owner || user.roles.is_landlord || user.roles.is_champion || user.roles.is_caretaker) roles.push({ name: 'Property Owner', color: 'blue' });
+    if (user.roles.is_resident || user.roles.is_tenant) roles.push({ name: 'Resident', color: 'green' });
     if (user.roles.is_investor) roles.push({ name: 'Investor', color: 'emerald' });
     
     return roles.map(role => (
@@ -287,10 +287,8 @@ export const UserManager = () => {
                 <SelectContent className="bg-slate-800 border-slate-700 text-white">
                   <SelectItem value="ALL">All Users</SelectItem>
                   <SelectItem value="ADMIN">Admins</SelectItem>
-                  <SelectItem value="LANDLORD">Landlords</SelectItem>
-                  <SelectItem value="CHAMPION">Champions</SelectItem>
-                  <SelectItem value="CARETAKER">Caretakers</SelectItem>
-                  <SelectItem value="TENANT">Tenants</SelectItem>
+                  <SelectItem value="PROPERTY_OWNER">Property Owners</SelectItem>
+                  <SelectItem value="RESIDENT">Residents</SelectItem>
                   <SelectItem value="INVESTOR">Investors</SelectItem>
                   <SelectItem value="VERIFIED">Verified</SelectItem>
                   <SelectItem value="PENDING">Pending</SelectItem>
@@ -359,7 +357,7 @@ export const UserManager = () => {
                         <div>
                           <Label className="text-white text-xs mb-2 block">Roles</Label>
                           <div className="flex flex-wrap gap-2">
-                            {['admin', 'landlord', 'champion', 'caretaker', 'tenant', 'investor'].map(role => (
+                            {['resident', 'property_owner', 'investor', 'admin'].map(role => (
                               <Button
                                 key={role}
                                 type="button"
@@ -368,11 +366,11 @@ export const UserManager = () => {
                                 onClick={() => handleToggleRole(role)}
                                 className={
                                   editForm.roles?.[`is_${role}` as keyof typeof editForm.roles]
-                                    ? `bg-${role === 'admin' ? 'red' : role === 'landlord' ? 'blue' : role === 'champion' ? 'amber' : role === 'caretaker' ? 'purple' : role === 'tenant' ? 'green' : 'emerald'}-500/20 text-${role === 'admin' ? 'red' : role === 'landlord' ? 'blue' : role === 'champion' ? 'amber' : role === 'caretaker' ? 'purple' : role === 'tenant' ? 'green' : 'emerald'}-400 border-0`
+                                    ? `bg-${role === 'admin' ? 'red' : role === 'property_owner' ? 'blue' : role === 'resident' ? 'green' : 'emerald'}-500/20 text-${role === 'admin' ? 'red' : role === 'property_owner' ? 'blue' : role === 'resident' ? 'green' : 'emerald'}-400 border-0`
                                     : 'border-slate-700 text-gray-400'
                                 }
                               >
-                                {role.charAt(0).toUpperCase() + role.slice(1)}
+                                {role.replace('_', ' ').replace(/\b\w/g, char => char.toUpperCase())}
                               </Button>
                             ))}
                           </div>

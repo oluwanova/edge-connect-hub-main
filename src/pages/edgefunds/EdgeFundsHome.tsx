@@ -31,7 +31,7 @@ const EdgeFundsHome = () => {
     if (!isAuthenticated) {
       navigate('/signup');
     } else if (profile?.roles?.is_investor) {
-      navigate('/dashboard/investor');
+      navigate('/dashboard');
     } else {
       navigate('/onboarding/investor');
     }

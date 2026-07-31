@@ -16,7 +16,7 @@ export default function ForLandlordsPage() {
     if (!isAuthenticated) {
       navigate('/signup', { state: { from: '/onboarding/landlord' } });
     } else if (hasRole('landlord')) {
-      navigate('/dashboard/landlord');
+      navigate('/dashboard');
     } else {
       navigate('/onboarding/landlord');
     }

@@ -130,7 +130,7 @@ export const InvestorForm: React.FC<InvestorFormProps> = ({ onSuccess, onCancel 
             } else {
                 // Only navigate if onSuccess is not provided (standalone mode)
                 setTimeout(() => {
-                    navigate('/dashboard/investor');
+                    navigate('/dashboard');
                 }, 2000);
             }
 

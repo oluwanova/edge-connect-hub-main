@@ -139,7 +139,7 @@ export default function VoucherSuccess() {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-3">
           <button
-            onClick={() => navigate('/dashboard/user')}
+            onClick={() => navigate('/dashboard')}
             className="flex-1 bg-brand-500 text-white py-3 rounded-lg font-semibold hover:bg-brand-600 transition"
           >
             Go to My Dashboard

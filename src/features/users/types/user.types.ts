@@ -1,5 +1,7 @@
 export interface UserRoles {
     is_user: boolean;
+    is_resident?: boolean;
+    is_property_owner?: boolean;
     is_tenant?: boolean;
     is_champion?: boolean;
     is_caretaker?: boolean;

@@ -262,7 +262,7 @@ export default function SettingsPage() {
 
                     <div className="flex gap-3">
                         <Button
-                            onClick={() => navigate('/dashboard/user')}
+                            onClick={() => navigate('/dashboard')}
                             variant="outline"
                             className="border-slate-700 text-gray-400 hover:text-white hover:bg-slate-800/50"
                         >
@@ -401,16 +401,10 @@ export default function SettingsPage() {
                             </CardHeader>
                             <CardContent>
                                 <div className="flex flex-wrap gap-2">
-                                    {hasRole('tenant') && <Badge className="bg-blue-500/20 text-blue-400">Tenant</Badge>}
-                                    {hasRole('champion') && <Badge className="bg-gold-500/20 text-gold-400">Champion</Badge>}
-                                    {hasRole('landlord') && <Badge className="bg-purple-500/20 text-purple-400">Landlord</Badge>}
-                                    {hasRole('caretaker') && <Badge className="bg-emerald-500/20 text-emerald-400">Caretaker</Badge>}
+                                    {hasRole('resident') && <Badge className="bg-blue-500/20 text-blue-400">Resident</Badge>}
+                                    {hasRole('property_owner') && <Badge className="bg-purple-500/20 text-purple-400">Property Owner</Badge>}
                                     {hasRole('investor') && <Badge className="bg-amber-500/20 text-amber-400">Investor</Badge>}
                                     {hasRole('admin') && <Badge className="bg-red-500/20 text-red-400">Admin</Badge>}
-                                    {!hasRole('tenant') && !hasRole('champion') && !hasRole('landlord') && 
-                                     !hasRole('caretaker') && !hasRole('investor') && !hasRole('admin') && (
-                                        <Badge className="bg-gray-500/20 text-gray-400">User</Badge>
-                                    )}
                                 </div>
                             </CardContent>
                         </Card>

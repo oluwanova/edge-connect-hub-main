@@ -199,7 +199,7 @@ const InvestmentPlans = () => {
         variant: 'success'
       });
 
-      navigate('/dashboard/investor');
+      navigate('/dashboard');
     } catch (error) {
       console.error('Error joining plan:', error);
       toast({

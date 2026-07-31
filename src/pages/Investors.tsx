@@ -27,7 +27,7 @@ export default function Investors() {
 
   const handlePrimaryCTA = () => {
     if (!isAuthenticated) { navigate('/auth'); }
-    else if (profile?.roles?.is_investor) { navigate('/dashboard/investor'); }
+    else if (profile?.roles?.is_investor) { navigate('/dashboard'); }
     else { navigate('/onboarding/investor'); }
   };
 

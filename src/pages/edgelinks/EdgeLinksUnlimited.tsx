@@ -321,7 +321,7 @@ export default function EdgeLinksUnlimited() {
           setCart([]);
           setShowCart(false);
           alert('✅ Payment successful! Vouchers have been sent to your email.');
-          navigate('/dashboard/user');
+          navigate('/dashboard');
         } else {
           alert('Payment failed or was cancelled.');
         }

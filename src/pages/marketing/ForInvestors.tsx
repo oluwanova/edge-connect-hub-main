@@ -50,7 +50,7 @@ export default function ForInvestorsPage() {
     } else if (profile?.roles?.is_investor) {
       // Already investor - go to dashboard
       console.log('🔵 Already investor, going to dashboard');
-      navigate('/dashboard/investor');
+      navigate('/dashboard');
     } else {
       // Logged in as user - go to investor onboarding
       console.log('🔵 Logged in as user, going to investor onboarding');

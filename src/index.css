@@ -73,16 +73,54 @@
 
 @layer components {
     .nav-simple-link {
-        @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-950;
+        @apply rounded-lg px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-150;
+        user-select: none;
+    }
+
+    .nav-simple-link:hover,
+    .nav-simple-link:focus-visible {
+        @apply bg-slate-800 text-gold-500 outline-none;
     }
 
     .nav-simple-link-active {
-        @apply bg-slate-100 text-slate-950;
+        @apply bg-gold-500/15 text-gold-500;
     }
 
     .mobile-simple-link {
-        @apply block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50;
+        @apply block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-300;
+        user-select: none;
     }
+
+    .mobile-simple-link:hover,
+    .mobile-simple-link:focus-visible {
+        @apply bg-slate-800 text-gold-500 outline-none;
+    }
+
+    .nav-dropdown-item {
+        @apply text-slate-200 outline-none;
+    }
+
+    .nav-dropdown-item:hover,
+    .nav-dropdown-item:focus,
+    .nav-dropdown-item[data-highlighted] {
+        @apply bg-slate-800 text-white;
+    }
+
+    .nav-dropdown .text-slate-900 {
+        color: white !important;
+    }
+
+    .nav-account-trigger:hover,
+    .nav-account-trigger:focus-visible,
+    .nav-menu-button:hover,
+    .nav-menu-button:focus-visible {
+        @apply bg-slate-800 text-gold-500 outline-none;
+    }
+}
+
+::selection {
+    background: hsl(var(--gold) / 0.35);
+    color: hsl(var(--foreground));
 }
 
 @layer base {

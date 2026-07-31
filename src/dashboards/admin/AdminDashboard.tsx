@@ -314,7 +314,7 @@ export const AdminDashboard = () => {
   // ============================================================
   useEffect(() => {
     if (!isAdmin) {
-      navigate('/dashboard/user');
+      navigate('/dashboard');
     }
   }, [isAdmin, navigate]);
 
@@ -389,7 +389,7 @@ export const AdminDashboard = () => {
           <h1 className="text-2xl font-bold text-white mb-2">Access Denied</h1>
           <p className="text-gray-400 mb-6">Admin privileges required to view this page.</p>
           <Button
-            onClick={() => navigate('/dashboard/user')}
+            onClick={() => navigate('/dashboard')}
             className="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold"
           >
             Return to Dashboard

@@ -22,7 +22,7 @@ export default function SignupPage() {
         phoneNumber: '',
         password: '',
         confirmPassword: '',
-        role: 'tenant',
+        role: 'resident',
         referralCode: ''
     });
 
@@ -45,7 +45,7 @@ export default function SignupPage() {
     // Redirect if already logged in
     useEffect(() => {
         if (userData) {
-            navigate(`/dashboard/user`, { replace: true });
+            navigate('/dashboard', { replace: true });
         }
     }, [userData, navigate]);
 
@@ -93,7 +93,7 @@ export default function SignupPage() {
                 variant: 'success'
             });
 
-            navigate('/dashboard/user', { replace: true });
+            navigate('/dashboard', { replace: true });
 
         } catch (err: any) {
             console.error('Signup error:', err);
@@ -248,10 +248,8 @@ export default function SignupPage() {
                                 className="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2"
                                 required
                             >
-                                <option value="tenant">Tenant / Resident</option>
-                                <option value="landlord">Landlord / Property Owner</option>
-                                <option value="champion">Champion / Campaigner</option>
-                                <option value="caretaker">Caretaker / Manager</option>
+                                <option value="resident">Resident</option>
+                                <option value="property_owner">Property Owner</option>
                                 <option value="investor">Investor</option>
                             </select>
                         </div>

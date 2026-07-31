@@ -20,6 +20,8 @@ import { referralService } from '@/features/referrals/services/referralService';
 // ============================================================
 export interface UserRoles {
     is_user: boolean;
+    is_resident?: boolean;
+    is_property_owner?: boolean;
     is_tenant?: boolean;
     is_champion?: boolean;
     is_caretaker?: boolean;
@@ -27,6 +29,22 @@ export interface UserRoles {
     is_investor?: boolean;
     is_admin?: boolean;
 }
+
+export type AppRole = 'resident' | 'property_owner' | 'investor' | 'admin';
+
+export const normalizeRole = (data: Pick<UserData, 'primary_role' | 'roles'> | null): AppRole => {
+    if (!data) return 'resident';
+    if (data.roles?.is_admin || data.primary_role === 'admin') return 'admin';
+    if (data.roles?.is_investor || data.primary_role === 'investor') return 'investor';
+    if (
+        data.roles?.is_property_owner ||
+        data.roles?.is_landlord ||
+        data.roles?.is_caretaker ||
+        data.roles?.is_champion ||
+        ['property_owner', 'landlord', 'caretaker', 'champion'].includes(data.primary_role)
+    ) return 'property_owner';
+    return 'resident';
+};
 
 export interface UserData {
     uid: string;
@@ -61,7 +79,10 @@ interface AuthContextType {
     hasRole: (role: string) => boolean;
     isAdmin: boolean;
     isInvestor: boolean;
+    isResident: boolean;
+    isPropertyOwner: boolean;
     isUser: boolean;
+    primaryRole: AppRole;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -102,17 +123,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
             const newReferralCode = referralCodeGenerator.generateFromUser(userDetails.fullName, user.uid);
 
-            const selectedRole = userDetails.role || 'user';
+            const requestedRole = userDetails.role || 'resident';
+            const selectedRole: AppRole = ADMIN_EMAILS.includes(email)
+                ? 'admin'
+                : requestedRole === 'investor'
+                    ? 'investor'
+                    : ['property_owner', 'landlord', 'caretaker', 'champion'].includes(requestedRole)
+                        ? 'property_owner'
+                        : 'resident';
             const roles: UserRoles = {
                 is_user: true,
-                is_admin: ADMIN_EMAILS.includes(email)
+                is_admin: selectedRole === 'admin',
+                is_resident: selectedRole === 'resident',
+                is_property_owner: selectedRole === 'property_owner',
+                is_investor: selectedRole === 'investor'
             };
 
-            if (selectedRole === 'tenant') roles.is_tenant = true;
-            if (selectedRole === 'champion') roles.is_champion = true;
-            if (selectedRole === 'caretaker') roles.is_caretaker = true;
-            if (selectedRole === 'landlord') roles.is_landlord = true;
-            if (selectedRole === 'investor') roles.is_investor = true;
+            // Legacy flags remain readable by older hostel-management code.
+            if (selectedRole === 'resident') roles.is_tenant = true;
+            if (selectedRole === 'property_owner') roles.is_landlord = true;
 
             const newUserData: UserData = {
                 uid: user.uid,
@@ -176,9 +205,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     phone: user.phoneNumber || '',
                     roles: {
                         is_user: true,
-                        is_admin: ADMIN_EMAILS.includes(user.email || '')
+                        is_admin: ADMIN_EMAILS.includes(user.email || ''),
+                        is_resident: !ADMIN_EMAILS.includes(user.email || '')
                     },
-                    primary_role: 'user',
+                    primary_role: ADMIN_EMAILS.includes(user.email || '') ? 'admin' : 'resident',
                     referral_code: newReferralCode,
                     questionnaire_completed: false,
                     created_at: serverTimestamp(),
@@ -308,23 +338,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (!userData) return false;
         if (!userData.roles) return false;
 
+        const normalized = normalizeRole(userData);
         switch (role) {
-            case 'admin': return !!userData.roles.is_admin;
-            case 'investor': return !!userData.roles.is_investor;
+            case 'admin': return normalized === 'admin';
+            case 'investor': return normalized === 'investor';
+            case 'resident': return normalized === 'resident';
+            case 'property_owner': return normalized === 'property_owner';
             case 'user': return true;
             // Keep legacy roles for backward compatibility
-            case 'tenant': return !!userData.roles.is_tenant;
-            case 'champion': return !!userData.roles.is_champion;
-            case 'caretaker': return !!userData.roles.is_caretaker;
-            case 'landlord': return !!userData.roles.is_landlord;
+            case 'tenant': return normalized === 'resident';
+            case 'champion':
+            case 'caretaker':
+            case 'landlord': return normalized === 'property_owner';
             default: return false;
         }
     };
 
     // Simplified role checks
-    const isAdmin = userData?.roles?.is_admin ?? false;
-    const isInvestor = userData?.roles?.is_investor ?? false;
-    const isUser = !isAdmin && !isInvestor;
+    const primaryRole = normalizeRole(userData);
+    const isAdmin = primaryRole === 'admin';
+    const isInvestor = primaryRole === 'investor';
+    const isResident = primaryRole === 'resident';
+    const isPropertyOwner = primaryRole === 'property_owner';
+    const isUser = !isAdmin;
 
     const value = {
         currentUser,
@@ -338,6 +374,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         hasRole,
         isAdmin,
         isInvestor,
+        isResident,
+        isPropertyOwner,
+        primaryRole,
         isUser
     };
 

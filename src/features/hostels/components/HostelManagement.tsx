@@ -471,7 +471,7 @@ export const HostelManagement = () => {
                                                 onClick={() => {
                                                     if (confirm('Are you sure you want to delete this hostel? This action cannot be undone.')) {
                                                         hostelService.deleteHostel(hostelId!);
-                                                        navigate('/dashboard/landlord');
+                                                        navigate('/dashboard');
                                                     }
                                                 }}
                                                 className="w-full bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/30"

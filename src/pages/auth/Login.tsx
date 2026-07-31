@@ -25,7 +25,7 @@ export default function LoginPage() {
     // Redirect if already logged in
     useEffect(() => {
         if (userData) {
-            const from = (location.state as any)?.from?.pathname || `/dashboard/${userData.primary_role || 'user'}`;
+            const from = (location.state as any)?.from?.pathname || '/dashboard';
             navigate(from, { replace: true });
         }
     }, [userData, navigate, location]);

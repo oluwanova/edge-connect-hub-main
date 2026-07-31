@@ -20,7 +20,7 @@ const services = [
 ];
 
 export function Navbar() {
-  const { currentUser, userData, logout } = useAuth();
+  const { currentUser, userData, logout, isAdmin, primaryRole } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -51,14 +51,14 @@ export function Navbar() {
             <DropdownMenuTrigger className={`nav-simple-link flex items-center gap-1 ${services.some(s => active(s.href)) ? 'nav-simple-link-active' : ''}`}>
               Services <ChevronDown className="h-4 w-4" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="center" className="w-80 rounded-2xl border-slate-200 bg-white p-2 shadow-xl">
+            <DropdownMenuContent align="center" className="nav-dropdown w-80 rounded-2xl border-slate-700 bg-slate-950 p-2 shadow-xl">
               {services.map(({ name, brand, description, href, icon: Icon, tone }) => (
                 <DropdownMenuItem key={href} asChild>
-                  <Link to={href} className="flex cursor-pointer gap-3 rounded-xl p-3 focus:bg-slate-50">
+                  <Link to={href} className="nav-dropdown-item flex cursor-pointer gap-3 rounded-xl p-3">
                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${tone}`}><Icon className="h-4 w-4" /></span>
                     <span>
                       <span className="block font-medium text-slate-900">{name} <span className="font-normal text-slate-400">· {brand}</span></span>
-                      <span className="block text-xs text-slate-500">{description}</span>
+                      <span className="block text-xs text-slate-400">{description}</span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
@@ -74,16 +74,18 @@ export function Navbar() {
           {currentUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-2 rounded-xl text-slate-700">
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-xs font-semibold">
+                <Button variant="ghost" className="nav-account-trigger gap-2 rounded-xl text-slate-200">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gold-500 text-xs font-semibold text-slate-950">
                     {userData?.full_name?.charAt(0) || 'U'}
                   </span>
                   {userData?.full_name?.split(' ')[0] || 'Account'}
+                  <span className="text-[9px] uppercase text-slate-500">{primaryRole.replace('_', ' ')}</span>
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 rounded-xl bg-white">
+              <DropdownMenuContent align="end" className="w-56 rounded-xl border-slate-700 bg-slate-950 text-slate-200">
                 <DropdownMenuItem onClick={() => navigate('/dashboard')}><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</DropdownMenuItem>
+                {isAdmin && <DropdownMenuItem onClick={() => navigate('/dashboard/admin')}><LayoutDashboard className="mr-2 h-4 w-4" />Admin page</DropdownMenuItem>}
                 <DropdownMenuItem onClick={() => navigate('/settings')}><Settings className="mr-2 h-4 w-4" />Settings</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout} className="text-red-600"><LogOut className="mr-2 h-4 w-4" />Sign out</DropdownMenuItem>
@@ -97,7 +99,7 @@ export function Navbar() {
           )}
         </div>
 
-        <button onClick={() => setMobileOpen(v => !v)} className="rounded-lg p-2 text-slate-700 lg:hidden" aria-label="Toggle menu">
+        <button onClick={() => setMobileOpen(v => !v)} className="nav-menu-button rounded-lg p-2 text-slate-200 lg:hidden" aria-label="Toggle menu">
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
@@ -117,6 +119,7 @@ export function Navbar() {
               {currentUser ? (
                 <>
                   <Button onClick={() => navigate('/dashboard')} variant="outline">Dashboard</Button>
+                  {isAdmin && <Button onClick={() => navigate('/dashboard/admin')} variant="outline">Admin</Button>}
                   <Button onClick={handleLogout} variant="outline">Sign out</Button>
                 </>
               ) : (

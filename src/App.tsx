@@ -21,7 +21,6 @@ import { UnifiedRegistrationForm } from './features/tenants/components/UnifiedRe
 // DASHBOARDS - ONLY 3
 // ========================================
 import UnifiedDashboard from './dashboards/UnifiedDashboard';
-import InvestorDashboard from './dashboards/investor/InvestorDashboard';
 import { AdminDashboard } from './dashboards/admin/AdminDashboard';
 
 // ========================================
@@ -263,26 +262,30 @@ function App() {
               } />
 
               <Route path="/onboarding/tenant" element={
+                <Navigate to="/onboarding/resident" replace />
+              } />
+
+              <Route path="/onboarding/champion" element={
+                <Navigate to="/onboarding/property-owner" replace />
+              } />
+
+              <Route path="/onboarding/landlord" element={
+                <Navigate to="/onboarding/property-owner" replace />
+              } />
+
+              <Route path="/onboarding/caretaker" element={
+                <Navigate to="/onboarding/property-owner" replace />
+              } />
+
+              <Route path="/onboarding/resident" element={
                 <ProtectedRoute>
                   <UnifiedRegistrationForm role="tenant" />
                 </ProtectedRoute>
               } />
 
-              <Route path="/onboarding/champion" element={
-                <ProtectedRoute>
-                  <UnifiedRegistrationForm role="champion" />
-                </ProtectedRoute>
-              } />
-
-              <Route path="/onboarding/landlord" element={
+              <Route path="/onboarding/property-owner" element={
                 <ProtectedRoute>
                   <UnifiedRegistrationForm role="landlord" />
-                </ProtectedRoute>
-              } />
-
-              <Route path="/onboarding/caretaker" element={
-                <ProtectedRoute>
-                  <UnifiedRegistrationForm role="caretaker" />
                 </ProtectedRoute>
               } />
 
@@ -305,12 +308,10 @@ function App() {
                 </ProtectedRoute>
               } />
 
-              {/* INVESTOR PORTAL - Only shows if user has investor role */}
-              <Route path="/dashboard/investor" element={
-                <ProtectedRoute requiredRole="investor">
-                  <InvestorDashboard />
-                </ProtectedRoute>
-              } />
+              <Route path="/dashboard/investor" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/user" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/resident" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard/property_owner" element={<Navigate to="/dashboard" replace />} />
 
               {/* ADMIN DASHBOARD - Hidden, only accessible by URL + backend verification */}
               <Route path="/dashboard/admin" element={
