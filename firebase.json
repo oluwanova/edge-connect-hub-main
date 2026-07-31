@@ -19,7 +19,7 @@
             ]
         },
         {
-            "site": "showballs-edge-hub",
+            "site": "showballs",
             "public": "dist",
             "ignore": [
                 "firebase.json",
