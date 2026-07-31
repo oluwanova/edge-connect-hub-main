@@ -773,3 +773,141 @@ body h6 {
     box-shadow: none !important;
     backdrop-filter: none !important;
 }
+
+/* Brand correction: simplify composition without replacing the identity. */
+html,
+body,
+body p,
+body span,
+body div,
+body button,
+body a,
+body li,
+body label,
+body input,
+body textarea,
+body select,
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+    font-family: 'Oswald', sans-serif !important;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+    letter-spacing: -0.02em;
+}
+
+.brand-header .nav-simple-link {
+    color: #cbd5e1;
+}
+
+.brand-header .nav-simple-link:hover,
+.brand-header .nav-simple-link-active {
+    background: #1e293b;
+    color: #fbbf24;
+}
+
+.brand-header .mobile-simple-link {
+    color: #cbd5e1;
+}
+
+.brand-header .mobile-simple-link:hover {
+    background: #1e293b;
+    color: #fff;
+}
+
+.brand-footer a:hover {
+    color: #fbbf24 !important;
+}
+
+.brand-page {
+    background: #020617 !important;
+}
+
+.brand-page section {
+    border-color: #1e293b !important;
+}
+
+.brand-page .bg-white,
+.brand-page [class*="bg-[#fbfaf7]"] {
+    background-color: #0f172a !important;
+}
+
+.brand-page .bg-slate-50,
+.brand-page .bg-slate-100 {
+    background-color: #1e293b !important;
+}
+
+.brand-page .border-slate-100,
+.brand-page .border-slate-200,
+.brand-page .border-slate-300 {
+    border-color: #334155 !important;
+}
+
+.brand-page .text-slate-950,
+.brand-page .text-slate-900,
+.brand-page .text-slate-800 {
+    color: #f8fafc !important;
+}
+
+.brand-page .text-slate-600,
+.brand-page .text-slate-500,
+.brand-page .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+.brand-page button.bg-slate-950,
+.brand-page a.bg-slate-950 {
+    background: #fbbf24 !important;
+    color: #020617 !important;
+}
+
+.dashboard-page [class*="bg-slate-900"],
+.dashboard-page [class*="from-slate-900"],
+.dashboard-page [class*="to-slate-950"] {
+    background-color: #0f172a !important;
+    background-image: none !important;
+}
+
+.dashboard-page [class*="border-slate-800"] {
+    border-color: #1e293b !important;
+}
+
+.dashboard-page .text-white,
+.dashboard-page .text-slate-950 {
+    color: #f8fafc !important;
+}
+
+.dashboard-page [role="tablist"] {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+.service-page {
+    background: #020617 !important;
+    color: #f8fafc !important;
+}
+
+.service-page [class*="bg-slate-900"],
+.service-page [class*="from-slate-900"],
+.service-page [class*="via-"],
+.service-page [class*="to-slate-950"] {
+    background-color: #0f172a !important;
+    background-image: none !important;
+}
+
+.service-page [class*="border-slate-800"] {
+    border-color: #1e293b !important;
+}
+
+.service-page .text-white {
+    color: #f8fafc !important;
+}

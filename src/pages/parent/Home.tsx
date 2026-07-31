@@ -61,7 +61,7 @@ const steps = [
 ];
 
 const Home = () => (
-  <div className="min-h-screen bg-[#fbfaf7] text-slate-950">
+  <div className="brand-page min-h-screen bg-slate-950 text-white">
     <Navbar />
 
     <main>

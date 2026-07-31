@@ -128,7 +128,7 @@ export default function RoleSelectionPage() {
     // ✅ SHOW HOSTEL FINDER WHEN ROLE REQUIRES IT
     if (showHostelFinder && selectedRole) {
         return (
-            <div className="min-h-screen bg-[#fbfaf7] text-slate-950">
+            <div className="brand-page min-h-screen bg-slate-950 text-white">
                 <Navbar />
                 <main className="max-w-4xl mx-auto pt-28 pb-20 px-4">
                     <HostelFinder
@@ -143,7 +143,7 @@ export default function RoleSelectionPage() {
 
     // ✅ SHOW ROLE SELECTION
     return (
-        <div className="min-h-screen bg-[#fbfaf7] text-slate-950">
+        <div className="brand-page min-h-screen bg-slate-950 text-white">
             <Navbar />
             <main className="max-w-5xl mx-auto pt-28 pb-20 px-6">
                 <div className="mb-10 max-w-2xl">

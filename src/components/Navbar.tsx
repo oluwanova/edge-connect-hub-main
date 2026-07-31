@@ -36,11 +36,11 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <header className="brand-header fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3" aria-label="Showball's Edge home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 text-sm font-bold text-amber-400">SE</span>
-          <span className="text-base font-semibold tracking-tight text-slate-950">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-amber-400 text-sm font-bold text-slate-950">SE</span>
+          <span className="text-base font-semibold tracking-tight text-white">
             Showball's Edge
           </span>
         </Link>
@@ -91,8 +91,8 @@ export function Navbar() {
             </DropdownMenu>
           ) : (
             <>
-              <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-950">Sign in</Link>
-              <Button onClick={() => navigate('/signup')} className="rounded-xl bg-slate-950 px-5 text-white hover:bg-slate-800">Get started</Button>
+              <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white">Sign in</Link>
+              <Button onClick={() => navigate('/signup')} className="rounded-xl bg-amber-400 px-5 text-slate-950 hover:bg-amber-300">Get started</Button>
             </>
           )}
         </div>
@@ -103,7 +103,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-4 py-4 lg:hidden">
+        <div className="border-t border-slate-800 bg-slate-950 px-4 py-4 lg:hidden">
           <div className="mx-auto max-w-7xl space-y-1">
             <Link to="/" className="mobile-simple-link">Home</Link>
             <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Services</p>
