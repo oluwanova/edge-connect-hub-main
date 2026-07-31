@@ -1,9 +1,10 @@
 // src/pages/onboarding/RoleSelectionPage.tsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Card, CardContent } from '@/components/ui/card';
 import {
-    Building2, Crown, Wallet, User,
-    ArrowRight, ShieldCheck, Home, ClipboardCheck
+    Users, Building2, Crown, Wallet, User,
+    ArrowRight, ShieldCheck, Zap, Home, ClipboardCheck
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { HostelFinder } from '@/components/questionnaire/HostelFinder';
@@ -128,9 +129,9 @@ export default function RoleSelectionPage() {
     // ✅ SHOW HOSTEL FINDER WHEN ROLE REQUIRES IT
     if (showHostelFinder && selectedRole) {
         return (
-            <div className="brand-page min-h-screen bg-slate-950 text-white">
+            <div className="min-h-screen bg-gradient-to-b from-slate-950 to-[#0A1929] text-white">
                 <Navbar />
-                <main className="max-w-4xl mx-auto pt-28 pb-20 px-4">
+                <main className="max-w-4xl mx-auto pt-32 pb-20 px-4">
                     <HostelFinder
                         role={selectedRole as 'tenant' | 'champion' | 'landlord' | 'caretaker'}
                         onHostelSelect={handleHostelSelect}
@@ -143,45 +144,59 @@ export default function RoleSelectionPage() {
 
     // ✅ SHOW ROLE SELECTION
     return (
-        <div className="brand-page min-h-screen bg-slate-950 text-white">
+        <div className="min-h-screen bg-[#070e18] text-white">
             <Navbar />
-            <main className="max-w-5xl mx-auto pt-28 pb-20 px-6">
-                <div className="mb-10 max-w-2xl">
-                    <p className="text-sm font-semibold text-amber-700">Set up your account</p>
-                    <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-                        What would you like to do?
+            <main className="max-w-6xl mx-auto pt-32 pb-20 px-6">
+                <div className="text-center mb-16 space-y-4">
+                    <h1 className="text-5xl font-black uppercase tracking-tighter italic">
+                        Choose Your{' '}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600">
+                            Path
+                        </span>
                     </h1>
-                    <p className="mt-4 text-lg leading-7 text-slate-600">
-                        Choose the option that best describes what you need today. You can access other services later from your dashboard.
+                    <p className="text-slate-500 uppercase text-[10px] font-black tracking-[0.2em]">
+                        Select how you want to participate in EdgeLinks
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {roles.map((role) => (
-                        <button
+                        <Card
                             key={role.id}
                             onClick={() => handleRoleClick(role)}
-                            className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                            className="bg-slate-900/40 border-slate-800 hover:border-gold-500/50 transition-all cursor-pointer group relative overflow-hidden"
                         >
-                            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-50">
-                                {role.icon}
+                            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
+                                <Zap className="w-12 h-12 text-gold-500" />
                             </div>
-                            <div className="min-w-0 flex-1">
-                                <h3 className="font-semibold text-lg text-slate-950">
+                            <CardContent className="p-6">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className={`p-3 rounded-xl bg-${role.color}-500/10`}>
+                                        {role.icon}
+                                    </div>
+                                    <span className="text-[7px] font-black uppercase bg-slate-800 px-2 py-1 rounded text-slate-500">
+                                        {role.badge}
+                                    </span>
+                                </div>
+                                <h3 className="font-black uppercase text-lg tracking-tight group-hover:text-gold-500 transition-colors mb-2">
                                     {role.title}
                                 </h3>
-                                <p className="mt-1 text-sm leading-6 text-slate-600">
+                                <p className="text-xs text-slate-500 leading-relaxed">
                                     {role.desc}
                                 </p>
-                            </div>
-                            <ArrowRight className="mt-4 h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-slate-700" />
-                        </button>
+                                <div className="mt-4 flex items-center text-gold-500 text-[10px] font-black uppercase">
+                                    Select Role <ArrowRight className="w-3 h-3 ml-1" />
+                                </div>
+                            </CardContent>
+                        </Card>
                     ))}
                 </div>
 
-                <div className="mt-8 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-                    <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
-                    Property-related accounts require physical site verification for everyone’s safety.
+                <div className="mt-16 text-center">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-[9px] font-black uppercase text-slate-500">
+                        <ShieldCheck className="w-3 h-3 text-gold-500" />
+                        All property roles require physical site verification
+                    </div>
                 </div>
             </main>
         </div>

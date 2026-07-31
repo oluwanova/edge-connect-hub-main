@@ -165,7 +165,7 @@ export const InvestorDashboard = () => {
     const firstName = userData?.full_name?.split(' ')[0] || 'Investor';
 
     return (
-        <div className="dashboard-page min-h-screen bg-slate-950 text-white">
+        <div className="min-h-screen bg-gradient-to-b from-slate-950 to-[#0A1929] text-white">
             <Navbar />
             <div className="pt-24 pb-12 px-4">
                 <div className="container mx-auto max-w-7xl">
@@ -176,8 +176,8 @@ export const InvestorDashboard = () => {
                             <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/30 mb-2">
                                 INVESTOR DASHBOARD
                             </Badge>
-                            <h1 className="text-3xl md:text-4xl font-semibold text-slate-950">
-                                Welcome, <span>{firstName}</span>
+                            <h1 className="text-3xl md:text-4xl font-black text-white">
+                                Welcome, <span className="text-purple-400">{firstName}</span>
                             </h1>
                             <p className="text-gray-400">Track your investments and returns</p>
                         </div>

@@ -427,7 +427,7 @@ export const AdminDashboard = () => {
   // RENDER
   // ============================================================
   return (
-    <div className="dashboard-page min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 to-[#0A1929] text-white">
       <Navbar />
       <div className="pt-24 pb-12 px-4">
         <div className="max-w-7xl mx-auto space-y-8">

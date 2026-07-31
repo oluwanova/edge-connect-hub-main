@@ -219,7 +219,7 @@ const UnifiedDashboard = () => {
     }
 
     return (
-        <div className="dashboard-page min-h-screen bg-slate-950 text-white">
+        <div className="min-h-screen bg-gradient-to-b from-slate-950 to-[#0A1929] text-white">
             <Navbar />
             <div className="pt-24 pb-12 px-4">
                 <div className="container mx-auto max-w-7xl">
@@ -228,8 +228,8 @@ const UnifiedDashboard = () => {
                     <div className="mb-6">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                             <div>
-                                <h1 className="text-3xl md:text-4xl font-semibold text-slate-950 mb-1">
-                                    Welcome, <span>{firstName}</span>
+                                <h1 className="text-3xl md:text-4xl font-black uppercase text-white mb-1">
+                                    Welcome, <span className="text-gold-500">{firstName}</span>
                                 </h1>
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <Badge className="bg-gold-500/20 text-gold-400 border-gold-500/30 uppercase text-xs">

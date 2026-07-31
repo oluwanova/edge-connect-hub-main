@@ -84,7 +84,7 @@ const EdgeLabHome = () => {
   ];
 
   return (
-    <div className="service-page min-h-screen bg-[#fbfaf7] text-slate-950">
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-[#0A1929] to-slate-950 text-white">
       <Navbar />
 
       {/* HERO SECTION */}
