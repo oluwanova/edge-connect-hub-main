@@ -117,20 +117,20 @@ const Home = () => {
             <h2 className="font-oswald-black text-3xl md:text-5xl uppercase">The <span className="text-gold-400">Showball's Edge</span> Ecosystem</h2>
             <p className="text-slate-300/90 max-w-2xl mx-auto text-lg mt-4">Five innovative brands working together to empower communities and drive growth.</p>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5 items-stretch">
             {BRANDS.map((brand) => (
-              <article key={brand.id} onClick={() => navigate(brand.href)} className={`group ${brand.bgColor} border ${brand.borderColor} rounded-2xl p-8 cursor-pointer hover:scale-[1.01] transition`}>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className={`p-3 rounded-xl bg-gradient-to-br ${brand.color}`}><brand.icon className="h-7 w-7 text-white" /></div>
-                  <div><h3 className="font-oswald-black text-2xl uppercase">{brand.name}</h3><p className="text-sm text-gold-500/80 font-bold uppercase">{brand.stats}</p></div>
+              <article key={brand.id} onClick={() => navigate(brand.href)} className={`group ${brand.bgColor} border ${brand.borderColor} rounded-2xl p-5 cursor-pointer hover:-translate-y-1 transition-transform duration-200 flex h-full flex-col`}>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className={`shrink-0 p-2.5 rounded-xl bg-gradient-to-br ${brand.color}`}><brand.icon className="h-6 w-6 text-white" /></div>
+                  <div className="min-w-0"><h3 className="font-oswald-black text-xl uppercase">{brand.name}</h3><p className="text-[11px] leading-tight text-gold-500/80 font-bold uppercase">{brand.stats}</p></div>
                 </div>
-                <p className="text-slate-300 mb-4 text-lg">{brand.description}</p>
+                <p className="text-slate-300 mb-4 text-sm leading-relaxed">{brand.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">{brand.features.map(feature => <span key={feature} className="text-[10px] font-bold uppercase text-slate-400 bg-slate-800/50 px-3 py-1 rounded-full">{feature}</span>)}</div>
-                <div className="space-y-2 pt-4 border-t border-slate-800/50">
-                  <p className="text-xs text-slate-400"><Target className="inline h-4 w-4 text-gold-500 mr-2" /><b className="text-gold-500/80">Mission:</b> {brand.mission}</p>
-                  <p className="text-xs text-slate-400"><Heart className="inline h-4 w-4 text-amber-500 mr-2" /><b className="text-amber-500/80">Vision:</b> {brand.vision}</p>
+                <div className="space-y-3 pt-4 border-t border-slate-800/50">
+                  <p className="text-[11px] leading-relaxed text-slate-400"><Target className="inline h-3.5 w-3.5 text-gold-500 mr-1.5" /><b className="text-gold-500/80">Mission:</b> {brand.mission}</p>
+                  <p className="text-[11px] leading-relaxed text-slate-400"><Heart className="inline h-3.5 w-3.5 text-amber-500 mr-1.5" /><b className="text-amber-500/80">Vision:</b> {brand.vision}</p>
                 </div>
-                <p className="text-gold-500 font-bold uppercase text-sm mt-6">{brand.cta} <ArrowRight className="inline h-4 w-4 ml-2" /></p>
+                <p className="text-gold-500 font-bold uppercase text-xs mt-auto pt-6">{brand.cta} <ArrowRight className="inline h-4 w-4 ml-1" /></p>
               </article>
             ))}
           </div>
