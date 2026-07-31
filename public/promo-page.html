@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Browsing - EdgeLinks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A1929;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 550px;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: #FFD700;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            color: #10B981;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #94A3B8;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .timer {
+            font-size: 48px;
+            font-weight: 700;
+            color: #FFD700;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .feature-item .emoji {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .feature-item .label {
+            font-size: 10px;
+            color: #94A3B8;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0A1929;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding-top: 20px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Edge<span>Links</span></h1>
+        </div>
+
+        <div class="icon">🎁</div>
+        <div class="promo-badge">🔥 Limited Time Offer</div>
+        <h1>Enjoy <span>Free Browsing</span></h1>
+        <p>You have been granted <strong>24 hours</strong> of free access to EdgeLinks WiFi.</p>
+
+        <div class="timer pulse" id="countdown">23:59:59</div>
+
+        <div class="features">
+            <div class="feature-item">
+                <span class="emoji">⚡</span>
+                <span class="label">Fast Speed</span>
+            </div>
+            <div class="feature-item">
+                <span class="emoji">📶</span>
+                <span class="label">Reliable</span>
+            </div>
+            <div class="feature-item">
+                <span class="emoji">🌍</span>
+                <span class="label">Unlimited</span>
+            </div>
+        </div>
+
+        <a href="https://www.google.com" class="btn">Start Browsing Now</a>
+
+        <div class="divider">
+            <p style="font-size: 14px; color: #94A3B8;">After free trial expires, <a href="#"
+                    style="color: #FFD700;">purchase a voucher</a> to continue.</p>
+        </div>
+
+        <div class="footer">
+            <p>Powered by Showball's Edge • Promo ends: <span id="promoEnd">Tomorrow</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer (24 hours)
+        let timeLeft = 24 * 60 * 60; // 24 hours in seconds
+        const countdownElement = document.getElementById('countdown');
+
+        setInterval(() => {
+            if (timeLeft <= 0) {
+                countdownElement.textContent = '00:00:00';
+                countdownElement.style.color = '#EF4444';
+                return;
+            }
+            timeLeft--;
+            const hrs = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            countdownElement.textContent = `${hrs}:${mins}:${secs}`;
+        }, 1000);
+
+        // Set promo end date
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 1);
+        document.getElementById('promoEnd').textContent = endDate.toLocaleDateString('en-US', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric'
+        });
+    </script>
+</body>
+
+</html>

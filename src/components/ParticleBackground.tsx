@@ -1,3 +1,4 @@
+///edge-connect-hub-main\src\components\ParticleBackground.tsx
 import { useEffect, useState } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 

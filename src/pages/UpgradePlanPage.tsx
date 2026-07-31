@@ -29,22 +29,22 @@ const UpgradePlanPage: React.FC = () => {
     // Plan details
     const plans = {
         basic: {
-            name: 'Basic Fiber',
-            price: 3000,
+            name: 'Basic Unlimited',
+            price: 7000 - 12000,
             speed: '50 Mbps',
             data: '500 GB',
             devices: '3 devices'
         },
         premium: {
-            name: 'Premium Fiber',
-            price: 5000,
+            name: 'Premium Unlimited',
+            price: 12000 - 17000,
             speed: '100 Mbps',
             data: 'Unlimited',
             devices: '8 devices'
         },
         pro: {
-            name: 'Pro Fiber',
-            price: 8000,
+            name: 'Pro Unlimited',
+            price: 17000 - 25000,
             speed: '200 Mbps',
             data: 'Unlimited',
             devices: '15 devices'
@@ -119,19 +119,19 @@ const UpgradePlanPage: React.FC = () => {
                                             <Label
                                                 htmlFor={key}
                                                 className={`flex flex-col p-4 rounded-xl border-2 cursor-pointer transition-all duration-300 ${selectedPlan === key
-                                                        ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
-                                                        : 'border-slate-700 hover:border-slate-600'
+                                                    ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
+                                                    : 'border-slate-700 hover:border-slate-600'
                                                     }`}
                                             >
                                                 <div className="flex items-center justify-between mb-3">
                                                     <div className="flex items-center gap-3">
                                                         <div className={`p-2 rounded-lg ${key === 'basic' ? 'bg-blue-500/20' :
-                                                                key === 'premium' ? 'bg-gold-500/20' :
-                                                                    'bg-purple-500/20'
+                                                            key === 'premium' ? 'bg-gold-500/20' :
+                                                                'bg-purple-500/20'
                                                             }`}>
                                                             <Zap className={`h-5 w-5 ${key === 'basic' ? 'text-blue-400' :
-                                                                    key === 'premium' ? 'text-gold-400' :
-                                                                        'text-purple-400'
+                                                                key === 'premium' ? 'text-gold-400' :
+                                                                    'text-purple-400'
                                                                 }`} />
                                                         </div>
                                                         <div>
@@ -191,8 +191,8 @@ const UpgradePlanPage: React.FC = () => {
                                         <Label
                                             htmlFor="card"
                                             className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-300 ${paymentMethod === 'card'
-                                                    ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
-                                                    : 'border-slate-700 hover:border-slate-600'
+                                                ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
+                                                : 'border-slate-700 hover:border-slate-600'
                                                 }`}
                                         >
                                             <div className="flex items-center gap-3">
@@ -217,8 +217,8 @@ const UpgradePlanPage: React.FC = () => {
                                         <Label
                                             htmlFor="transfer"
                                             className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-300 ${paymentMethod === 'transfer'
-                                                    ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
-                                                    : 'border-slate-700 hover:border-slate-600'
+                                                ? 'border-gold-500 bg-gradient-to-r from-gold-500/5 to-gold-600/5'
+                                                : 'border-slate-700 hover:border-slate-600'
                                                 }`}
                                         >
                                             <div className="flex items-center gap-3">

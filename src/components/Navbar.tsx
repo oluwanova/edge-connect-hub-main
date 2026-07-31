@@ -1,399 +1,141 @@
-// src/components/Navbar.tsx
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuthContext } from '@/hooks/use-auth';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Building2,
-  Users,
-  DollarSign,
-  Menu,
-  X,
-  LogOut,
-  User,
-  Shield,
-  Home,
-  BarChart3,
-  Settings,
-  Bell,
-  ChevronDown,
-  HelpCircle,
-  BookOpen,
-  Info,
-  MessageSquare
+  Briefcase, ChevronDown, GraduationCap, LayoutDashboard, LogOut,
+  Menu, Settings, Sun, TrendingUp, Wifi, X
 } from 'lucide-react';
+import { useAuth } from '@/features/auth/AuthContext';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { NavLink } from '@/components/NavLink';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuSeparator, DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
+
+const services = [
+  { name: 'Internet', brand: 'EdgeLinks', description: 'WiFi and vouchers', href: '/edgelinks', icon: Wifi, tone: 'text-amber-600 bg-amber-50' },
+  { name: 'Learning', brand: 'EdgeLab', description: 'Practical skills and mentorship', href: '/edgelab', icon: GraduationCap, tone: 'text-blue-600 bg-blue-50' },
+  { name: 'Energy', brand: 'EdgeWorks', description: 'Solar and power solutions', href: '/edgeworks', icon: Sun, tone: 'text-emerald-600 bg-emerald-50' },
+  { name: 'Investments', brand: 'EdgeFunds', description: 'Fund community infrastructure', href: '/edgefunds', icon: TrendingUp, tone: 'text-violet-600 bg-violet-50' },
+  { name: 'Work', brand: 'EdgeGigs', description: 'Find work or hire talent', href: '/edgegigs', icon: Briefcase, tone: 'text-orange-600 bg-orange-50' },
+];
 
 export function Navbar() {
-  const { isAuthenticated, profile, logout } = useAuthContext();
+  const { currentUser, userData, logout, isAdmin, primaryRole } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  const active = (path: string) =>
+    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   const handleLogout = async () => {
     await logout();
     navigate('/');
-    setIsMenuOpen(false);
-  };
-
-  // User dropdown items
-  const getUserMenuItems = () => {
-    if (!isAuthenticated) return [];
-
-    const items = [
-      { name: 'My Dashboard', path: '/dashboard', icon: BarChart3 },
-    ];
-
-    if (profile?.hostel_id) {
-      items.push({ name: 'My Hostel', path: `/hostel/${profile.hostel_id}`, icon: Building2 });
-    }
-
-    if (profile?.role === 'landlord' || profile?.role === 'agent') {
-      items.push({ name: 'Landlord Portal', path: '/landlords/register', icon: Shield });
-    }
-
-    if (profile?.role === 'admin') {
-      items.push({ name: 'Admin Dashboard', path: '/admin', icon: Shield });
-    }
-
-    items.push(
-      { name: 'Settings', path: '/settings', icon: Settings },
-      { name: 'Notifications', path: '/notifications', icon: Bell },
-      { name: 'Help Center', path: '/help', icon: HelpCircle },
-      { name: 'Support Ticket', path: '/support/ticket', icon: MessageSquare }
-    );
-
-    return items;
-  };
-
-  // Check if a path is active
-  const isActive = (path: string) => {
-    return location.pathname === path;
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-      ? 'bg-slate-950/95 backdrop-blur-lg border-b border-slate-800/50'
-      : 'bg-transparent'
-      }`}>
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600">
-              <Building2 className="h-6 w-6 text-slate-900" />
-            </div>
-            <span className="font-black text-xl tracking-tighter uppercase text-white">
-              Edge<span className="text-gold-500">Links</span>
-            </span>
-          </Link>
+    <header className="brand-header fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-3" aria-label="Showball's Edge home">
+          <img
+            src="/favicon.ico"
+            alt=""
+            className="h-10 w-10 rounded-xl bg-white object-contain p-0.5"
+          />
+          <span className="text-base font-semibold tracking-tight text-white">
+            Showball's Edge
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {/* Using NavLink component */}
-            <NavLink to="/">
-              <Home className="h-4 w-4 mr-2" />
-              Home
-            </NavLink>
+        <nav className="hidden items-center gap-1 lg:flex">
+          <Link className={`nav-simple-link ${active('/') ? 'nav-simple-link-active' : ''}`} to="/">Home</Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger className={`nav-simple-link flex items-center gap-1 ${services.some(s => active(s.href)) ? 'nav-simple-link-active' : ''}`}>
+              Services <ChevronDown className="h-4 w-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="center" className="nav-dropdown w-80 rounded-2xl border-slate-700 bg-slate-950 p-2 shadow-xl">
+              {services.map(({ name, brand, description, href, icon: Icon, tone }) => (
+                <DropdownMenuItem key={href} asChild>
+                  <Link to={href} className="nav-dropdown-item flex cursor-pointer gap-3 rounded-xl p-3">
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${tone}`}><Icon className="h-4 w-4" /></span>
+                    <span>
+                      <span className="block font-medium text-slate-900">{name} <span className="font-normal text-slate-400">· {brand}</span></span>
+                      <span className="block text-xs text-slate-400">{description}</span>
+                    </span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Link className={`nav-simple-link ${active('/how-it-works') ? 'nav-simple-link-active' : ''}`} to="/how-it-works">How it works</Link>
+          <Link className={`nav-simple-link ${active('/about') ? 'nav-simple-link-active' : ''}`} to="/about">About</Link>
+          <Link className={`nav-simple-link ${active('/help') ? 'nav-simple-link-active' : ''}`} to="/help">Support</Link>
+        </nav>
 
-            <NavLink to="/for-landlords">
-              <Building2 className="h-4 w-4 mr-2" />
-              For Landlords
-            </NavLink>
-
-            <NavLink to="/investors">
-              <DollarSign className="h-4 w-4 mr-2" />
-              For Investors
-            </NavLink>
-
-            <NavLink to="/leaderboard">
-              <BarChart3 className="h-4 w-4 mr-2" />
-              Leaderboard
-            </NavLink>
-
-            {/* Help dropdown using NavLink */}
+        <div className="hidden items-center gap-2 lg:flex">
+          {currentUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className={`h-10 px-4 text-sm font-medium hover:text-white hover:bg-slate-800/50 ${location.pathname === '/about' || location.pathname === '/help' || location.pathname === '/support/ticket'
-                    ? 'text-gold-400 bg-gold-500/10'
-                    : 'text-gray-300'
-                    }`}
-                >
-                  <HelpCircle className="h-4 w-4 mr-2" />
-                  More
-                  <ChevronDown className="h-4 w-4 ml-2" />
+                <Button variant="ghost" className="nav-account-trigger gap-2 rounded-xl text-slate-200">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gold-500 text-xs font-semibold text-slate-950">
+                    {userData?.full_name?.charAt(0) || 'U'}
+                  </span>
+                  {userData?.full_name?.split(' ')[0] || 'Account'}
+                  <span className="text-[9px] uppercase text-slate-500">{primaryRole.replace('_', ' ')}</span>
+                  <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-48 bg-slate-900 border-slate-800">
-                <DropdownMenuItem asChild>
-                  <Link
-                    to="/about"
-                    className="cursor-pointer text-gray-300 hover:text-white hover:bg-slate-800 w-full"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <Info className="h-4 w-4 mr-2" />
-                    About Us
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link
-                    to="/help"
-                    className="cursor-pointer text-gray-300 hover:text-white hover:bg-slate-800 w-full"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <HelpCircle className="h-4 w-4 mr-2" />
-                    Help Center
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link
-                    to="/support/ticket"
-                    className="cursor-pointer text-gray-300 hover:text-white hover:bg-slate-800 w-full"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <MessageSquare className="h-4 w-4 mr-2" />
-                    Support Ticket
-                  </Link>
-                </DropdownMenuItem>
+              <DropdownMenuContent align="end" className="w-56 rounded-xl border-slate-700 bg-slate-950 text-slate-200">
+                <DropdownMenuItem onClick={() => navigate('/dashboard')}><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</DropdownMenuItem>
+                {isAdmin && <DropdownMenuItem onClick={() => navigate('/dashboard/admin')}><LayoutDashboard className="mr-2 h-4 w-4" />Admin page</DropdownMenuItem>}
+                <DropdownMenuItem onClick={() => navigate('/settings')}><Settings className="mr-2 h-4 w-4" />Settings</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} className="text-red-600"><LogOut className="mr-2 h-4 w-4" />Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          </div>
-
-          {/* Auth Section */}
-          <div className="hidden md:flex items-center gap-3">
-            {isAuthenticated ? (
-              <>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-2 text-gray-300 hover:text-white hover:bg-slate-800/50">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-r from-gold-500/20 to-gold-600/20 flex items-center justify-center">
-                        <User className="h-4 w-4 text-gold-400" />
-                      </div>
-                      <div className="text-left hidden lg:block">
-                        <p className="text-sm font-medium text-white">
-                          {profile?.fullName?.split(' ')[0] || 'User'}
-                        </p>
-                        <p className="text-xs text-gray-500">{profile?.role?.toUpperCase()}</p>
-                      </div>
-                      <ChevronDown className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56 bg-slate-900 border-slate-800">
-                    <DropdownMenuLabel className="text-gray-400">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-r from-gold-500/20 to-gold-600/20 flex items-center justify-center">
-                          <User className="h-4 w-4 text-gold-400" />
-                        </div>
-                        <div>
-                          <p className="font-medium text-white">{profile?.fullName}</p>
-                          <p className="text-xs text-gray-500">{profile?.email}</p>
-                        </div>
-                      </div>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator className="bg-slate-800" />
-
-                    {getUserMenuItems().map((item) => (
-                      <DropdownMenuItem
-                        key={item.path}
-                        onClick={() => {
-                          navigate(item.path);
-                          setIsMenuOpen(false);
-                        }}
-                        className="cursor-pointer text-gray-300 hover:text-white hover:bg-slate-800"
-                      >
-                        <item.icon className="h-4 w-4 mr-2" />
-                        {item.name}
-                      </DropdownMenuItem>
-                    ))}
-
-                    <DropdownMenuSeparator className="bg-slate-800" />
-                    <DropdownMenuItem
-                      onClick={handleLogout}
-                      className="cursor-pointer text-red-400 hover:text-red-300 hover:bg-red-500/10"
-                    >
-                      <LogOut className="h-4 w-4 mr-2" />
-                      Logout
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-
-                {/* Start Campaign Button */}
-                <Button
-                  onClick={() => {
-                    navigate('/campaign/register');
-                    setIsMenuOpen(false);
-                  }}
-                  className="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold"
-                >
-                  Start Campaign
-                </Button>
-              </>
-            ) : (
-              <>
-                <Link to="/auth">
-                  <Button
-                    variant="ghost"
-                    className="text-gray-300 hover:text-white hover:bg-slate-800/50"
-                  >
-                    Sign In
-                  </Button>
-                </Link>
-                <Link to="/campaign/register">
-                  <Button className="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold">
-                    Start Campaign
-                  </Button>
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-gray-400 hover:text-white"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          ) : (
+            <>
+              <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white">Sign in</Link>
+              <Button onClick={() => navigate('/signup')} className="rounded-xl bg-amber-400 px-5 text-slate-950 hover:bg-amber-300">Get started</Button>
+            </>
+          )}
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/50">
-            <div className="container mx-auto px-4 py-4 space-y-3">
-              {/* Main Links using NavLink */}
-              <NavLink to="/" onClick={() => setIsMenuOpen(false)}>
-                <Home className="h-5 w-5 mr-3" />
-                Home
-              </NavLink>
+        <button onClick={() => setMobileOpen(v => !v)} className="nav-menu-button rounded-lg p-2 text-slate-200 lg:hidden" aria-label="Toggle menu">
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
 
-              <NavLink to="/for-landlords" onClick={() => setIsMenuOpen(false)}>
-                <Building2 className="h-5 w-5 mr-3" />
-                For Landlords
-              </NavLink>
-
-              <NavLink to="/investors" onClick={() => setIsMenuOpen(false)}>
-                <DollarSign className="h-5 w-5 mr-3" />
-                For Investors
-              </NavLink>
-
-              <NavLink to="/leaderboard" onClick={() => setIsMenuOpen(false)}>
-                <BarChart3 className="h-5 w-5 mr-3" />
-                Leaderboard
-              </NavLink>
-
-              {/* Help Links */}
-              <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>
-                <Info className="h-5 w-5 mr-3" />
-                About
-              </NavLink>
-
-              <NavLink to="/help" onClick={() => setIsMenuOpen(false)}>
-                <HelpCircle className="h-5 w-5 mr-3" />
-                Help Center
-              </NavLink>
-
-              <NavLink to="/support/ticket" onClick={() => setIsMenuOpen(false)}>
-                <MessageSquare className="h-5 w-5 mr-3" />
-                Support Ticket
-              </NavLink>
-
-              <div className="pt-4 border-t border-slate-800">
-                {isAuthenticated ? (
-                  <div className="space-y-3">
-                    {/* User Info */}
-                    <div className="flex items-center gap-3 px-4 py-3 bg-slate-800/30 rounded-lg">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-r from-gold-500/20 to-gold-600/20 flex items-center justify-center">
-                        <User className="h-5 w-5 text-gold-400" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-white">{profile?.fullName}</p>
-                        <div className="flex items-center gap-2">
-                          <Badge className="bg-gradient-to-r from-gold-500/20 to-gold-600/20 text-gold-400 border-gold-500/30 text-xs">
-                            {profile?.role?.toUpperCase()}
-                          </Badge>
-                          <span className="text-xs text-gray-500">{profile?.email}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* User Menu Items */}
-                    {getUserMenuItems().map((item) => (
-                      <Button
-                        key={item.path}
-                        variant="ghost"
-                        className="w-full justify-start h-12 text-gray-300 hover:text-white hover:bg-slate-800/50"
-                        onClick={() => {
-                          navigate(item.path);
-                          setIsMenuOpen(false);
-                        }}
-                      >
-                        <item.icon className="h-5 w-5 mr-3" />
-                        {item.name}
-                      </Button>
-                    ))}
-
-                    {/* Start Campaign Button */}
-                    <Button
-                      className="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold h-12"
-                      onClick={() => {
-                        navigate('/campaign/register');
-                        setIsMenuOpen(false);
-                      }}
-                    >
-                      Start Campaign
-                    </Button>
-
-                    {/* Logout */}
-                    <Button
-                      variant="outline"
-                      className="w-full border-red-500/30 text-red-400 hover:bg-red-500/10 h-12"
-                      onClick={handleLogout}
-                    >
-                      <LogOut className="h-5 w-5 mr-3" />
-                      Logout
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <Link to="/auth" onClick={() => setIsMenuOpen(false)}>
-                      <Button variant="outline" className="w-full border-slate-700 text-gray-300 hover:text-white h-12">
-                        Sign In
-                      </Button>
-                    </Link>
-                    <Link to="/campaign/register" onClick={() => setIsMenuOpen(false)}>
-                      <Button className="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold h-12">
-                        Start Campaign
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-              </div>
+      {mobileOpen && (
+        <div className="border-t border-slate-800 bg-slate-950 px-4 py-4 lg:hidden">
+          <div className="mx-auto max-w-7xl space-y-1">
+            <Link to="/" className="mobile-simple-link">Home</Link>
+            <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Services</p>
+            {services.map(({ name, href, icon: Icon }) => (
+              <Link key={href} to={href} className="mobile-simple-link flex items-center gap-3"><Icon className="h-4 w-4" />{name}</Link>
+            ))}
+            <Link to="/how-it-works" className="mobile-simple-link">How it works</Link>
+            <Link to="/about" className="mobile-simple-link">About</Link>
+            <Link to="/help" className="mobile-simple-link">Support</Link>
+            <div className="grid grid-cols-2 gap-2 pt-3">
+              {currentUser ? (
+                <>
+                  <Button onClick={() => navigate('/dashboard')} variant="outline">Dashboard</Button>
+                  {isAdmin && <Button onClick={() => navigate('/dashboard/admin')} variant="outline">Admin</Button>}
+                  <Button onClick={handleLogout} variant="outline">Sign out</Button>
+                </>
+              ) : (
+                <>
+                  <Button onClick={() => navigate('/login')} variant="outline">Sign in</Button>
+                  <Button onClick={() => navigate('/signup')} className="bg-slate-950 text-white">Get started</Button>
+                </>
+              )}
             </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </header>
   );
 }

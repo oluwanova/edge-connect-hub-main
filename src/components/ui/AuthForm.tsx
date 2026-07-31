@@ -1,29 +1,32 @@
+///C:\Users\Khenzho\Desktop\edge-connect-hub-main\edge-connect-hub-main\src\components\ui\AuthForm.tsx
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Mail, Lock, User, Phone, Loader2 } from 'lucide-react'; // REMOVED Google, KEPT Mail as a placeholder
+import { Mail, Lock, User, Phone, Loader2 } from 'lucide-react';
 import { loginUser, registerUser, signInWithGoogle } from '../../lib/auth-service';
 import { useToast } from '../../hooks/use-toast';
-
-// --- Shadcn UI Component Imports (Named Exports) ---
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
-// --- Zod Schemas ---
 const loginSchema = z.object({
-    email: z.string().email("Invalid email address."),
-    password: z.string().min(6, "Password must be at least 6 characters."),
+    email: z.string().email("VALID EMAIL REQUIRED"),
+    password: z.string().min(6, "PASSWORD MUST BE AT LEAST 6 CHARACTERS"),
 });
-// Register schema is temporarily the same as login, as phone/name are collected on the next page
-const registerSchema = loginSchema;
+
+const registerSchema = z.object({
+    email: z.string().email("VALID EMAIL REQUIRED"),
+    password: z.string().min(6, "PASSWORD MUST BE AT LEAST 6 CHARACTERS"),
+    fullName: z.string().min(2, "FULL NAME REQUIRED"),
+    phoneNumber: z.string().min(10, "VALID PHONE NUMBER REQUIRED"),
+    role: z.enum(['tenant', 'landlord', 'manager', 'champion']).default('tenant'),
+});
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-// --- Component ---
 export const AuthForm: React.FC = () => {
     const [isLogin, setIsLogin] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
@@ -36,7 +39,13 @@ export const AuthForm: React.FC = () => {
 
     const registerForm = useForm<RegisterFormValues>({
         resolver: zodResolver(registerSchema),
-        defaultValues: { email: '', password: '' },
+        defaultValues: {
+            email: '',
+            password: '',
+            fullName: '',
+            phoneNumber: '',
+            role: 'tenant'
+        },
     });
 
     const handleLogin = async (data: LoginFormValues) => {
@@ -44,13 +53,13 @@ export const AuthForm: React.FC = () => {
         try {
             await loginUser(data.email, data.password);
             toast({
-                title: "Login Successful",
-                description: "Welcome back to EdgeLinks! Redirecting to set up your profile...",
+                title: "LOGIN SUCCESSFUL",
+                description: "WELCOME BACK TO EDGELINKS!",
                 variant: "default",
             });
         } catch (error) {
             toast({
-                title: "Login Failed",
+                title: "LOGIN FAILED",
                 description: (error as Error).message,
                 variant: "destructive",
             });
@@ -65,17 +74,18 @@ export const AuthForm: React.FC = () => {
             await registerUser({
                 email: data.email,
                 password: data.password,
-                fullName: data.email, // Placeholder
-                phoneNumber: '' // Placeholder
+                fullName: data.fullName.toUpperCase(),
+                phoneNumber: data.phoneNumber,
+                role: data.role
             });
             toast({
-                title: "Registration Successful",
-                description: "Your account is ready. Please select your role to continue.",
+                title: "REGISTRATION SUCCESSFUL",
+                description: "YOUR ACCOUNT IS READY. PLEASE COMPLETE YOUR PROFILE.",
                 variant: "default",
             });
         } catch (error) {
             toast({
-                title: "Registration Failed",
+                title: "REGISTRATION FAILED",
                 description: (error as Error).message,
                 variant: "destructive",
             });
@@ -89,13 +99,13 @@ export const AuthForm: React.FC = () => {
         try {
             await signInWithGoogle();
             toast({
-                title: "Google Sign-In Successful",
-                description: "Redirecting for role identification.",
+                title: "GOOGLE SIGN-IN SUCCESSFUL",
+                description: "WELCOME TO EDGELINKS!",
                 variant: "default",
             });
         } catch (error) {
             toast({
-                title: "Google Sign-In Failed",
+                title: "GOOGLE SIGN-IN FAILED",
                 description: (error as Error).message,
                 variant: "destructive",
             });
@@ -108,72 +118,81 @@ export const AuthForm: React.FC = () => {
     const onSubmit = isLogin ? handleLogin : handleRegister;
 
     return (
-        <Card className="w-full max-w-md bg-blue-950/90 text-white border-gold-500 shadow-xl">
+        <Card className="w-full max-w-md bg-slate-900/90 text-white border-gold-500 shadow-xl">
             <CardHeader>
-                <CardTitle className="text-2xl text-gold-500">
-                    {isLogin ? "Welcome Back" : "Sign Up"}
+                <CardTitle className="text-2xl text-gold-500 uppercase">
+                    {isLogin ? "WELCOME BACK" : "SIGN UP"}
                 </CardTitle>
                 <p className="text-sm text-gray-400">
-                    {isLogin
-                        ? "Log in to manage your campaign or view your dashboard."
-                        : "Create your account to start an EdgeLinks campaign."}
+                    {isLogin ? "LOG IN TO MANAGE YOUR HOSTEL OR VIEW YOUR DASHBOARD." : "CREATE YOUR ACCOUNT TO JOIN EDGELINKS."}
                 </p>
             </CardHeader>
             <CardContent>
-
-                {/* Google Sign In Button */}
                 <Button
                     onClick={handleGoogleSignIn}
-                    className="w-full bg-white hover:bg-gray-200 text-gray-800 mb-4 flex items-center gap-2"
+                    className="w-full bg-white hover:bg-gray-200 text-gray-800 mb-6 flex items-center gap-2 font-bold"
                     disabled={isLoading}
                 >
-                    <Mail className="h-5 w-5" /> {/* Changed to Mail as placeholder for Google */}
-                    Continue with Google
+                    <svg className="h-5 w-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                    </svg>
+                    CONTINUE WITH GOOGLE
                 </Button>
 
-                <div className="relative mb-4">
+                <div className="relative mb-6">
                     <div className="absolute inset-0 flex items-center">
                         <span className="w-full border-t border-gray-700" />
                     </div>
                     <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-blue-950 px-2 text-gray-500">
-                            Or continue with Email
-                        </span>
+                        <span className="bg-slate-900 px-2 text-gray-500">OR CONTINUE WITH EMAIL</span>
                     </div>
                 </div>
 
                 <Form {...FormHook}>
                     <form onSubmit={FormHook.handleSubmit(onSubmit)} className="space-y-4">
-                        {/* Email Field - Used by both */}
                         <FormField
                             control={FormHook.control}
                             name="email"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Email</FormLabel>
+                                    <FormLabel className="text-white">EMAIL</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="you@gmail.com" icon={Mail} {...field} className="bg-blue-900 border-gray-700 text-white focus:border-gold-500" />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        {/* Password Field - Used by both */}
-                        <FormField
-                            control={FormHook.control}
-                            name="password"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Password</FormLabel>
-                                    <FormControl>
-                                        <Input type="password" placeholder="••••••••" icon={Lock} {...field} className="bg-blue-900 border-gray-700 text-white focus:border-gold-500" />
+                                        <Input
+                                            placeholder="YOU@GMAIL.COM"
+                                            icon={Mail}
+                                            {...field}
+                                            className="bg-slate-800 border-gray-700 text-white uppercase"
+                                            onChange={(e) => field.onChange(e.target.value.toLowerCase())}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}
                         />
 
-                        {/* Conditional Fields for Registration Only */}
+                        <FormField
+                            control={FormHook.control}
+                            name="password"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel className="text-white">PASSWORD</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            type="password"
+                                            placeholder="••••••••"
+                                            icon={Lock}
+                                            {...field}
+                                            className="bg-slate-800 border-gray-700 text-white"
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
                         {!isLogin && (
                             <>
                                 <FormField
@@ -181,22 +200,56 @@ export const AuthForm: React.FC = () => {
                                     name="fullName"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Full Name</FormLabel>
+                                            <FormLabel className="text-white">FULL NAME</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="John Doe" icon={User} {...field} className="bg-blue-900 border-gray-700 text-white focus:border-gold-500" />
+                                                <Input
+                                                    placeholder="JOHN DOE"
+                                                    icon={User}
+                                                    {...field}
+                                                    className="bg-slate-800 border-gray-700 text-white uppercase"
+                                                    onChange={(e) => field.onChange(e.target.value.toUpperCase())}
+                                                />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
                                 />
+
                                 <FormField
                                     control={registerForm.control}
                                     name="phoneNumber"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Phone Number</FormLabel>
+                                            <FormLabel className="text-white">PHONE NUMBER</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="080..." icon={Phone} {...field} className="bg-blue-900 border-gray-700 text-white focus:border-gold-500" />
+                                                <Input
+                                                    placeholder="080XXXXXXXX"
+                                                    icon={Phone}
+                                                    {...field}
+                                                    className="bg-slate-800 border-gray-700 text-white"
+                                                />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+
+                                <FormField
+                                    control={registerForm.control}
+                                    name="role"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel className="text-white">I AM A</FormLabel>
+                                            <FormControl>
+                                                <select
+                                                    {...field}
+                                                    className="w-full bg-slate-800 border border-gray-700 text-white rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-transparent uppercase"
+                                                >
+                                                    <option value="tenant">TENANT</option>
+                                                    <option value="landlord">LANDLORD</option>
+                                                    <option value="manager">MANAGER</option>
+                                                    <option value="champion">CHAMPION</option>
+                                                </select>
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
@@ -207,27 +260,27 @@ export const AuthForm: React.FC = () => {
 
                         <Button
                             type="submit"
-                            className={`w-full ${isLoading ? 'opacity-70' : ''} bg-gold-500 hover:bg-gold-600 text-black font-bold`}
+                            className="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold uppercase py-3"
                             disabled={isLoading}
                         >
                             {isLoading ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Processing...
+                                    PROCESSING...
                                 </>
-                            ) : isLogin ? "Log In" : "Register Account"}
+                            ) : isLogin ? "LOG IN" : "REGISTER ACCOUNT"}
                         </Button>
                     </form>
                 </Form>
 
-                <div className="mt-4 text-center text-sm text-gray-400">
-                    {isLogin ? "Don't have an account?" : "Already registered?"}{' '}
+                <div className="mt-6 text-center text-sm text-gray-400">
+                    {isLogin ? "DON'T HAVE AN ACCOUNT?" : "ALREADY REGISTERED?"}{' '}
                     <button
                         type="button"
                         onClick={() => setIsLogin(!isLogin)}
-                        className="text-gold-500 hover:text-white underline transition-colors"
+                        className="text-gold-500 hover:text-white underline transition-colors font-bold"
                     >
-                        {isLogin ? "Register Now" : "Log In"}
+                        {isLogin ? "REGISTER NOW" : "LOG IN"}
                     </button>
                 </div>
             </CardContent>

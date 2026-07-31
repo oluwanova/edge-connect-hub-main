@@ -1,3 +1,4 @@
+///edge-connect-hub-main\src\components\TrustBadges.tsx
 import { Shield, Users, MapPin, CreditCard } from "lucide-react";
 
 const trustBadges = [

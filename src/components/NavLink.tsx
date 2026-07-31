@@ -1,4 +1,4 @@
-// src/components/NavLink.tsx
+///edge-connect-hub-main\src\components\NavLink.tsx
 import { NavLink as RouterNavLink, NavLinkProps } from "react-router-dom";
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
@@ -16,10 +16,13 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
         to={to}
         className={({ isActive, isPending }) =>
           cn(
-            "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-            "h-10 px-4 py-2",
-            "text-gray-300 hover:text-white hover:bg-slate-800/50",
-            isActive && "text-gold-500 bg-gold-500/10 font-bold",
+            // CORE STYLES - Matches your meticulous dashboard buttons
+            "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-500",
+            "h-10 px-4",
+            // INACTIVE STATE
+            "text-gray-500 hover:text-white hover:bg-slate-900/50",
+            // ACTIVE STATE - High contrast Gold/Black
+            isActive && "text-gold-500 bg-gold-500/10 font-black border border-gold-500/20 shadow-lg shadow-gold-500/5",
             typeof className === "function" ? className({ isActive, isPending }) : className
           )
         }

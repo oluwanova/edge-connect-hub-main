@@ -25,8 +25,8 @@ const SubscriptionsPage: React.FC = () => {
     const plans = [
         {
             id: 'basic',
-            name: 'Basic Fiber',
-            price: 3000,
+            name: 'Basic Unlimited',
+            price: 7000 - 12000,
             period: 'month',
             speed: '50 Mbps',
             data: '500 GB',
@@ -43,8 +43,8 @@ const SubscriptionsPage: React.FC = () => {
         },
         {
             id: 'premium',
-            name: 'Premium Fiber',
-            price: 5000,
+            name: 'Premium Unlimited',
+            price: 12000 - 17000,
             period: 'month',
             speed: '100 Mbps',
             data: 'Unlimited',
@@ -63,8 +63,8 @@ const SubscriptionsPage: React.FC = () => {
         },
         {
             id: 'pro',
-            name: 'Pro Fiber',
-            price: 8000,
+            name: 'Pro Unlimited',
+            price: 17000 - 25000,
             period: 'month',
             speed: '200 Mbps',
             data: 'Unlimited',
@@ -86,10 +86,10 @@ const SubscriptionsPage: React.FC = () => {
 
     // Mock current subscription
     const currentSubscription = {
-        plan: 'Premium Fiber',
+        plan: 'Premium Unlimited',
         status: 'active',
         nextBilling: '2024-02-15',
-        amount: 5000,
+        amount: 20000,
         dataUsed: 342,
         dataLimit: 'Unlimited',
         daysRemaining: 15
@@ -116,7 +116,7 @@ const SubscriptionsPage: React.FC = () => {
                 <div className="mb-8">
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Internet Subscriptions</h1>
                     <p className="text-slate-300">
-                        Choose the perfect plan for your internet needs. All plans include 24/7 support and reliable fiber connectivity.
+                        Choose the perfect plan for your internet needs. All plans include 24/7 support and reliable internet connectivity.
                     </p>
                 </div>
 
@@ -274,8 +274,8 @@ const SubscriptionsPage: React.FC = () => {
                                 <CardFooter>
                                     <Button
                                         className={`w-full ${currentSubscription.plan === plan.name
-                                                ? 'bg-slate-700 text-white hover:bg-slate-600'
-                                                : 'bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold'
+                                            ? 'bg-slate-700 text-white hover:bg-slate-600'
+                                            : 'bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-900 font-bold'
                                             }`}
                                         onClick={() => handleUpgrade(plan.id)}
                                         disabled={currentSubscription.plan === plan.name}
@@ -292,7 +292,7 @@ const SubscriptionsPage: React.FC = () => {
                 <Card className="bg-gradient-to-br from-slate-900/50 to-slate-950/50 border border-slate-800">
                     <CardHeader>
                         <CardTitle className="text-white">Plan Features & Benefits</CardTitle>
-                        <CardDescription>What you get with all our fiber plans</CardDescription>
+                        <CardDescription>What you get with all our unlimited plans</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
