@@ -1,6 +1,7 @@
+///edge-connect-hub-main\src\components\LiveActivityFeed.tsx
 import React, { useState, useEffect } from 'react';
 import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
-import { db, HostelData } from '@/lib/firebase';
+import { db } from '@/core/config/firebase';  // ✅ NEW PATH
 import { Card } from '@/components/ui/card';
 import { Zap, Building2, TrendingUp, ShieldCheck } from 'lucide-react';
 

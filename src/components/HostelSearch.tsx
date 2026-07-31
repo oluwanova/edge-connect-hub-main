@@ -1,3 +1,4 @@
+///edge-connect-hub-main\src\components\HostelSearch.tsx
 import { useState } from "react";
 import { Search, MapPin, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";

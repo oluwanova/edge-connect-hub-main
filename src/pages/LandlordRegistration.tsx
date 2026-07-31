@@ -1,11 +1,11 @@
+//edge - connect - hub - main\src\pages\LandlordRegistration.tsx
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { ShieldCheck, Building2, Loader2, CheckCircle, FileText } from 'lucide-react';
 import { doc, updateDoc, collection, setDoc, Timestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import { useAuthContext } from '@/hooks/use-auth';
+import { db } from '@/core/config/firebase';  // ✅ NEW PATH
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
@@ -88,7 +88,7 @@ export default function LandlordRegistration() {
                 <div className="text-center space-y-2">
                     <Badge className="bg-gold-500 text-black font-bold">REVENUE PARTNER</Badge>
                     <h1 className="text-4xl font-black uppercase tracking-tighter">Property Management</h1>
-                    <p className="text-gray-400">Register your property to earn 10% monthly commission.</p>
+                    <p className="text-gray-400">Register your property to earn 2-5% monthly commission.</p>
                 </div>
 
                 <Card className="bg-blue-900/20 border-blue-800 shadow-2xl">

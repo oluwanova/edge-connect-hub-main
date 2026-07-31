@@ -1,3 +1,4 @@
+///edge-connect-hub-main\src\components\AnimatedCounter.tsx
 import { useState, useEffect, useRef } from "react";
 
 interface AnimatedCounterProps {

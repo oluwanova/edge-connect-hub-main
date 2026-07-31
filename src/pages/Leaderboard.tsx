@@ -1,35 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
-import { db, HostelData } from "@/lib/firebase";
+import { db } from "@/core/config/firebase"; // ✅ FIXED: correct path
+import { useAuth } from "@/features/auth/AuthContext";
 import { Navbar } from "@/components/Navbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
-import {
-  Trophy,
-  TrendingUp,
-  Users,
-  Zap,
-  ArrowRight,
-  Medal,
-  Crown,
-  Award,
-  Loader2,
-  ChevronRight,
-  Building2 // FIXED: Added missing import
-} from "lucide-react";
 import { useStats } from "@/hooks/use-stats";
-
-// --- "Humble Start" Seed Data for Leaderboard Padding ---
-const SEED_RANKINGS: any[] = [
-  { id: "seed-1", name: "UNILAG - MOREMI HALL", school_id: "UNILAG", current_signups_count: 38, target_signups: 40, status: "LIVE", champion_name: "DAVID O." },
-  { id: "seed-2", name: "BABCOCK - NEW HALL", school_id: "BABCOCK", current_signups_count: 35, target_signups: 40, status: "SURVEY", champion_name: "SARAH M." },
-  { id: "seed-3", name: "UNILAG - ETF HALL", school_id: "UNILAG", current_signups_count: 33, target_signups: 40, status: "SURVEY", champion_name: "MICHAEL A." },
-  { id: "seed-4", name: "COVENANT - DANIEL HALL", school_id: "COVENANT", current_signups_count: 30, target_signups: 40, status: "ACTIVE", champion_name: "GRACE E." },
-  { id: "seed-5", name: "UI - TEDDER HALL", school_id: "UI", current_signups_count: 27, target_signups: 40, status: "ACTIVE", champion_name: "JAMES K." },
-];
+import {
+  Trophy, TrendingUp, Users, Zap, ArrowRight,
+  Medal, Crown, Award, Loader2, Building2
+} from "lucide-react";
 
 const getRankIcon = (rank: number) => {
   switch (rank) {
@@ -41,167 +24,111 @@ const getRankIcon = (rank: number) => {
 };
 
 export default function Leaderboard() {
+  const { isAuthenticated } = useAuth();
   const stats = useStats();
   const navigate = useNavigate();
-  const [realHostels, setRealHostels] = useState<HostelData[]>([]);
+  const [hostels, setHostels] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // 1. Listen to real-time ranking updates
   useEffect(() => {
     const q = query(
       collection(db, "hostels"),
       orderBy("current_signups_count", "desc"),
       limit(10)
     );
-
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const hostels = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      } as HostelData));
-      setRealHostels(hostels);
-      setLoading(false);
-    }, (err) => {
-      console.error("Leaderboard access error:", err);
+      setHostels(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
       setLoading(false);
     });
-
     return () => unsubscribe();
   }, []);
 
-  // 2. Hybrid Merge: Real Hostels first, then fill with unique Seeds up to 10
-  const combinedData = [...realHostels];
-  SEED_RANKINGS.forEach(seed => {
-    if (combinedData.length < 10 && !combinedData.find(h => h.name.toUpperCase() === seed.name.toUpperCase())) {
-      combinedData.push(seed);
+  const handleJoinRace = (hostelId: string) => {
+    if (!isAuthenticated) {
+      navigate('/signup');
+    } else {
+      navigate(`/hostel/${hostelId}`);
     }
-  });
+  };
 
   return (
-    <div className="min-h-screen bg-blue-950 text-white">
+    <div className="min-h-screen bg-[#070e18] text-white">
       <Navbar />
+      <main className="pt-32 pb-20">
+        <div className="container mx-auto px-4 max-w-5xl space-y-16">
 
-      <main className="pt-24 pb-20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <Badge className="bg-gold-500 text-black mb-4 font-bold px-4 py-1 uppercase tracking-widest">
-              <Trophy className="h-3 w-3 mr-2" />
-              Infrastructure Race
+          {/* HEADER */}
+          <div className="text-center">
+            <Badge className="bg-gold-500 text-black mb-4 font-black uppercase tracking-widest px-6 py-1">
+              <Trophy className="h-3 w-3 mr-2" /> Infrastructure Race
             </Badge>
-            <h1 className="font-display text-4xl md:text-6xl font-black mb-4 uppercase tracking-tighter">
+            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4">
               Cluster <span className="text-gold-500">Leaderboard</span>
             </h1>
-            <p className="text-gray-400 max-w-2xl mx-auto text-sm md:text-base font-medium">
-              The most active building clusters competing for priority deployment.
-              Higher density triggers faster physical survey.
+            <p className="text-slate-400 max-w-xl mx-auto text-sm font-bold uppercase tracking-wide">
+              Priority deployment is triggered by density. Every signup moves your cluster closer to the grid.
             </p>
           </div>
 
-          {/* Top Level Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            <Card className="bg-blue-900/20 border-blue-800 backdrop-blur-sm group hover:border-gold-500/50 transition-all">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Network Volume</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-gold-500/10 rounded-lg"><Building2 className="h-5 w-5 text-gold-500" /></div>
-                  <span className="font-display text-3xl font-black text-white tracking-tighter">{stats.hostels} <span className="text-xs font-normal text-gray-600 uppercase">Nodes</span></span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-blue-900/20 border-blue-800 backdrop-blur-sm group hover:border-blue-500/50 transition-all">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Verified Interest</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-500/10 rounded-lg"><Users className="h-5 w-5 text-blue-500" /></div>
-                  <span className="font-display text-3xl font-black text-white tracking-tighter">{stats.students} <span className="text-xs font-normal text-gray-600 uppercase">Members</span></span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-blue-900/20 border-blue-800 backdrop-blur-sm group hover:border-green-500/50 transition-all">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Node Velocity</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-green-500/10 rounded-lg"><Zap className="h-5 w-5 text-green-500" /></div>
-                  <span className="font-display text-3xl font-black text-white tracking-tighter">+{Math.floor(stats.students / 100)} <span className="text-xs font-normal text-gray-600 uppercase">Growth</span></span>
-                </div>
-              </CardContent>
-            </Card>
+          {/* TOP STATS */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { label: 'Network Volume', val: stats.hostels, unit: 'Nodes', icon: Building2, color: 'gold' },
+              { label: 'Verified Interest', val: stats.students, unit: 'Members', icon: Users, color: 'blue' },
+              { label: 'Node Velocity', val: `+${Math.floor(stats.students / 100)}`, unit: 'Growth', icon: Zap, color: 'green' }
+            ].map((s, i) => (
+              <Card key={i} className="bg-slate-900/40 border-slate-800">
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className={`p-3 rounded-xl bg-${s.color}-500/10`}>
+                    <s.icon className={`h-6 w-6 text-${s.color}-500`} />
+                  </div>
+                  <div>
+                    <p className="text-3xl font-black">{s.val}</p>
+                    <p className="text-[10px] text-gray-500 uppercase font-black tracking-widest">{s.label}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
-          {/* Leaderboard Table */}
-          <Card className="bg-blue-900/10 border-blue-900 shadow-2xl overflow-hidden">
-            <CardHeader className="bg-blue-950/50 border-b border-blue-900 p-6">
-              <CardTitle className="flex items-center gap-3 text-white uppercase font-black tracking-tight text-xl">
-                <Trophy className="h-6 w-6 text-gold-500" />
-                Top 10 Active Clusters
-                {loading && <Loader2 className="h-4 w-4 animate-spin text-gray-600" />}
+          {/* LEADERBOARD TABLE */}
+          <Card className="bg-slate-900/20 border-slate-800 overflow-hidden shadow-2xl">
+            <CardHeader className="bg-slate-900/50 border-b border-slate-800 p-6 flex flex-row items-center justify-between">
+              <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-gold-500" /> Current Standings
               </CardTitle>
+              {loading && <Loader2 className="w-4 h-4 animate-spin text-slate-700" />}
             </CardHeader>
             <CardContent className="p-0">
-              <div className="divide-y divide-blue-900">
-                {combinedData.map((hostel, index) => {
+              <div className="divide-y divide-slate-800/50">
+                {hostels.map((h, index) => {
                   const rank = index + 1;
-                  const progress = Math.min(100, (hostel.current_signups_count / hostel.target_signups) * 100);
-
+                  const progress = (h.current_signups_count / (h.target_signups || 25)) * 100;
                   return (
-                    <div
-                      key={hostel.id}
-                      className={`flex flex-col md:flex-row items-center gap-4 p-6 transition-all hover:bg-white/5 group ${rank === 1 ? "bg-gold-500/5" : ""
-                        }`}
-                    >
-                      <div className="w-12 flex justify-center shrink-0">
-                        {getRankIcon(rank)}
-                      </div>
-
-                      <div className="flex-1 min-w-0 w-full">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h3 className="font-black text-white uppercase truncate text-base tracking-tight">{hostel.name}</h3>
-                          <Badge className="bg-blue-900/50 text-blue-400 border-blue-800 text-[9px] font-black tracking-widest py-0 uppercase">
-                            {hostel.school_id}
-                          </Badge>
-                          {hostel.status === 'LIVE' && (
-                            <Badge className="bg-green-600 text-white text-[8px] uppercase font-black px-1.5 h-4">Active</Badge>
-                          )}
+                    <div key={h.id} className={`flex flex-col md:flex-row items-center gap-6 p-6 hover:bg-white/5 transition-all ${rank === 1 ? 'bg-gold-500/5 border-l-4 border-l-gold-500' : ''}`}>
+                      <div className="w-10 flex justify-center">{getRankIcon(rank)}</div>
+                      <div className="flex-1 space-y-3">
+                        <div className="flex items-center gap-3">
+                          <h3 className="font-black uppercase text-sm tracking-tight">{h.name}</h3>
+                          <Badge className="bg-blue-600/10 text-blue-400 border-none text-[8px] font-black">{h.school_id}</Badge>
                         </div>
-
                         <div className="flex items-center gap-4">
-                          <div className="flex-1 h-2 bg-blue-950 rounded-full overflow-hidden border border-blue-900">
-                            <div
-                              className={`h-full transition-all duration-1000 ${rank === 1 ? 'bg-gold-500 shadow-[0_0_10px_#FFD700]' : 'bg-blue-600'}`}
-                              style={{ width: `${progress}%` }}
-                            />
-                          </div>
-                          <span className="text-[11px] font-black text-white w-12 text-right">
-                            {hostel.current_signups_count}/{hostel.target_signups}
+                          <Progress value={progress} className="h-1.5 bg-slate-950 flex-1" indicatorClassName={rank === 1 ? "bg-gold-500" : "bg-blue-600"} />
+                          <span className="text-[10px] font-black text-slate-500 w-12 text-right">{h.current_signups_count}/{h.target_signups || 25}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-6">
+                        <div className="hidden lg:block text-right">
+                          <p className="text-[8px] text-gray-600 uppercase font-black tracking-widest">Momentum</p>
+                          <span className="text-xs font-bold text-emerald-500 flex items-center justify-end">
+                            <TrendingUp className="w-3 h-3 mr-1" /> CLIMBING
                           </span>
                         </div>
-                      </div>
-
-                      <div className="hidden lg:flex flex-col items-end px-8 border-x border-blue-900/50 min-w-[140px]">
-                        <p className="text-[9px] text-gray-500 uppercase font-black tracking-widest">Momentum</p>
-                        <div className="flex items-center gap-1 text-green-500">
-                          <TrendingUp className="h-3 w-3" />
-                          <span className="text-xs font-bold uppercase">Climbing</span>
-                        </div>
-                      </div>
-
-                      <div className="w-full md:w-auto pt-4 md:pt-0">
-                        <Button
-                          onClick={() => navigate(`/hostel/${hostel.id}/dashboard`)}
-                          variant={rank === 1 ? "gold" : "goldOutline"}
-                          size="sm"
-                          className="w-full md:w-24 font-black uppercase text-[10px] h-9"
+                        <Button 
+                          onClick={() => handleJoinRace(h.id)} 
+                          className="bg-gold-500 hover:bg-gold-600 text-black font-black uppercase text-[10px] h-9 px-8"
                         >
-                          Join <ChevronRight className="h-3 w-3 ml-1" />
+                          Join Cluster
                         </Button>
                       </div>
                     </div>
@@ -211,19 +138,19 @@ export default function Leaderboard() {
             </CardContent>
           </Card>
 
-          {/* Bottom CTA */}
-          <div className="text-center mt-16 p-10 rounded-3xl border border-dashed border-blue-800 bg-blue-900/5">
-            <p className="text-gray-400 font-medium mb-6 uppercase text-xs tracking-widest">
-              Is your hostel leading the grid?
+          {/* FINAL CTA */}
+          <div className="text-center p-16 rounded-[40px] border border-dashed border-slate-800 bg-slate-900/10">
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">
+              Don't see your building on the board?
             </p>
-            <Button
-              onClick={() => navigate('/campaign/register')}
-              className="bg-gold-500 hover:bg-gold-600 text-black font-black px-12 h-14 uppercase tracking-tight shadow-2xl"
+            <Button 
+              onClick={() => navigate('/for-residents')} 
+              className="bg-white text-black font-black px-12 py-8 text-lg uppercase tracking-tighter hover:bg-gold-500 transition-colors shadow-2xl"
             >
-              Start Your Campaign
-              <ArrowRight className="h-5 w-5 ml-2" />
+              Start Your Own Campaign <ArrowRight className="ml-2" />
             </Button>
           </div>
+
         </div>
       </main>
     </div>

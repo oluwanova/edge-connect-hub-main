@@ -1,3 +1,4 @@
+///edge-connect-hub-main\src\components\HowItWorks.tsx
 import { FileText, Users, Search, Wifi } from "lucide-react";
 
 const steps = [

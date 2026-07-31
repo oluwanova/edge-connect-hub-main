@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connected - EdgeLinks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A1929;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 500px;
+        }
+        .logo {
+            margin-bottom: 30px;
+        }
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            color: #94A3B8;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            color: #FFD700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .label { color: #94A3B8; font-size: 14px; }
+        .value { color: #FFD700; font-weight: 600; }
+        .btn {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0A1929;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+        }
+        .footer {
+            margin-top: 30px;
+            color: #475569;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Edge<span style="color: #FFD700;">Links</span></h1>
+        </div>
+
+        <div class="icon">✅</div>
+        <div class="badge">Connected Successfully</div>
+        <h1>Welcome to EdgeLinks WiFi</h1>
+        <p>You are now connected to the internet. Enjoy fast, reliable browsing.</p>
+
+        <div class="info-card">
+            <div class="info-row">
+                <span class="label">Status</span>
+                <span class="value">Active</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Session</span>
+                <span class="value" id="sessionTime">--:--:--</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Data Usage</span>
+                <span class="value" id="dataUsage">0 MB</span>
+            </div>
+        </div>
+
+        <a href="https://www.google.com" class="btn">Start Browsing</a>
+
+        <div class="footer">
+            <p>Powered by Showball's Edge • For support: +234 810 314 1322</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple session timer
+        let seconds = 0;
+        setInterval(() => {
+            seconds++;
+            const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(seconds % 60).padStart(2, '0');
+            document.getElementById('sessionTime').textContent = `${hrs}:${mins}:${secs}`;
+        }, 1000);
+
+        // Simulate data usage (for demo)
+        let data = 0;
+        setInterval(() => {
+            data += Math.floor(Math.random() * 5);
+            document.getElementById('dataUsage').textContent = `${data} MB`;
+        }, 5000);
+    </script>
+</body>
+</html>

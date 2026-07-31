@@ -2,8 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { collection, query, where, onSnapshot, orderBy, updateDoc, doc, Timestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import { useAuthContext } from '@/hooks/use-auth';
+import { db } from '@/core/config/firebase';  // ✅ NEW PATH
 import { Bell, CheckCircle, AlertCircle, Info, X, Clock, Trash2, Filter } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
