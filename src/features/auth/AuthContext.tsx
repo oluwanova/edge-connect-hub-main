@@ -229,6 +229,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 throw new Error('Google sign-in was cancelled. Please try again.');
             } else if (error.code === 'auth/popup-blocked') {
                 throw new Error('Popup was blocked. Please allow popups for this site.');
+            } else if (error.code === 'auth/unauthorized-domain') {
+                const hostname = window.location.hostname;
+                throw new Error(
+                    `Google sign-in is not enabled for ${hostname}. Add ${hostname} in Firebase Authentication → Settings → Authorized domains.`
+                );
             } else if (error.code === 'auth/network-request-failed') {
                 throw new Error('Network error. Please check your internet connection.');
             } else {
