@@ -80,7 +80,7 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen pt-16 sm:pt-20 bg-gradient-to-b from-slate-950 to-[#0A1929] flex items-start md:items-center justify-center px-4 py-8 sm:py-12 md:py-16 lg:py-24">
+        <div className="font-oswald min-h-screen pt-16 sm:pt-20 bg-gradient-to-b from-slate-950 to-[#0A1929] flex items-start md:items-center justify-center px-4 py-8 sm:py-12 md:py-16 lg:py-24">
             <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]" />
 
             <Card className="w-full max-w-md bg-slate-900/50 border-slate-800 backdrop-blur-xl relative z-10">
