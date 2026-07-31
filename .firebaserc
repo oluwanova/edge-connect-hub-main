@@ -1,6 +1,5 @@
 {
   "projects": {
-    "default": "showballsedge",
-    "hosting": "showballs-edge"
+    "default": "showballsedge"
   }
 }
